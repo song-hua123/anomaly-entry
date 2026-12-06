@@ -827,16 +827,16 @@ var ROOMS={
 };
 
 var LX={
- lobby:{lamp:'50% 6%',uv:[[3,10,'DON\'T GET OFF AT 12',2.2,-3],[57,66,'4B was here',2.6,4],[80,24,'it counts the floors',1.8,-6]],ghost:[69,33,24]},
- office:{uv:[[2,62,'I SAW 12 ON CAM 4',2.0,-4],[84,52,'don\'t return the 7B key',1.6,3]]},
- board:{uv:[[7,91,'the manager is not the one writing',1.9,-2],[66,92,'4B wrote rule 3',2.0,3]]},
- b1:{uv:[[63,18,'there were 4 dryers. now 3.',2.0,-3],[24,82,'don\'t look back',2.2,5]],ghost:[9,30,30]},
- hall7:{uv:[[22,46,'don\'t answer her',2.4,-5],[66,30,'7B is always empty',1.8,4]],ghost:[59,40,30]}
+ lobby:{lamp:'50% 6%',uv:[[3,10,['12층에서 내리지 마','DON\'T GET OFF AT 12'],2.2,-3],[57,66,['4B가 여기 있었다','4B was here'],2.6,4],[80,24,['그건 층수를 센다','it counts the floors'],1.8,-6]],ghost:[69,33,24]},
+ office:{uv:[[2,62,['4번 화면에 12층이 보였다','I SAW 12 ON CAM 4'],2.0,-4],[84,52,['7B 열쇠는 돌려주지 마','don\'t return the 7B key'],1.6,3]]},
+ board:{uv:[[7,91,['규칙을 쓰는 건 관리인이 아니다','the manager is not the one writing'],1.9,-2],[66,92,['3번 규칙은 4B가 썼다','4B wrote rule 3'],2.0,3]]},
+ b1:{uv:[[63,18,['건조기는 4대였다. 지금은 3대.','there were 4 dryers. now 3.'],2.0,-3],[24,82,['뒤돌아보지 마','don\'t look back'],2.2,5]],ghost:[9,30,30]},
+ hall7:{uv:[[22,46,['그녀에게 대답하지 마','don\'t answer her'],2.4,-5],[66,30,['7B는 언제나 비어 있다','7B is always empty'],1.8,4]],ghost:[59,40,30]}
 };
 var LT={seen:{},busy:0,next:0};
 function lightExtras(id){
  var x=LX[id]||{},h='<div class="lamp-ov" id="lov"></div>';
- (x.uv||[]).forEach(function(u,i){h+='<span class="uv" style="left:'+u[0]+'%;top:'+u[1]+'%;font-size:'+u[3]+'cqw;transform:rotate('+u[4]+'deg)">'+u[2]+'</span>'});
+ (x.uv||[]).forEach(function(u,i){h+='<span class="uv" style="left:'+u[0]+'%;top:'+u[1]+'%;font-size:'+u[3]+'cqw;transform:rotate('+u[4]+'deg)">'+esc(L(u[2][0],u[2][1]))+'</span>'});
  if(x.ghost&&!LT.seen['g'+id])h+='<img class="ghost" data-gh="'+id+'" src="assets/fig_stand.webp" alt="" style="left:'+x.ghost[0]+'%;top:'+x.ghost[1]+'%;height:'+x.ghost[2]+'%">';
  return h;
 }
@@ -851,15 +851,9 @@ function flutter(ov,dur,depth,onLv,done,from){
 function uvShow(root,v){root.querySelectorAll('.uv').forEach(function(e){e.style.opacity=Math.max(0,Math.min(1,(v-.25)*2.4)).toFixed(2)})}
 function lightsOn(root,ov){
  if(!ov)return;if(reduce){ov.style.opacity=0;return}
- var full=LT.warm;LT.warm=0;var dur=full?3400:1000,pos=root.id==='lobby'?((LX[S.room||'lobby']||{}).lamp||'50% 5%'):'50% 4%',t0=performance.now(),caught=0;
- LT.busy=1;ov.style.background='#010102';ov.style.opacity=1;uvShow(root,1);
- if(full){A.tone(2600,.02,'square',.025);setTimeout(function(){A.tone(2600,.02,'square',.02)},300);setTimeout(function(){A.tone(2400,.02,'square',.02)},820);A.hum&&A.hum(dur/1000)}else A.tone(110,.35,'sine',.05);
- var k=full?.42:0;
- (function f(t){var p=Math.min(1,(t-t0)/dur);
-  if(p<k){var q=p/k,a=.98;if(q>.2&&q<.26)a=.55;else if(q>.52&&q<.64)a=.38+Math.random()*.15;else if(q>.84&&q<.9)a=.6;ov.style.background='#010102';ov.style.opacity=a.toFixed(3);uvShow(root,a)}
-  else{if(full&&!caught){caught=1;A.nz(.08,.3,2200,'highpass')}var s2=k?(p-k)/(1-k):p,e=1-Math.pow(1-s2,3),rr=12+e*170,out=.97*(1-e*e),inn=Math.max(0,(full?.35:.2)*(1-e));
-   ov.style.opacity=1;ov.style.background='radial-gradient(ellipse 110% 85% at '+pos+',rgba(1,1,2,'+inn.toFixed(3)+') '+(rr*.3).toFixed(1)+'%,rgba(1,1,2,'+out.toFixed(3)+') '+rr.toFixed(1)+'%)';uvShow(root,out)}
-  if(p<1)requestAnimationFrame(f);else{ov.style.opacity=0;ov.style.background='#010102';uvShow(root,0);LT.busy=0}})(t0);
+ var full=LT.warm;LT.warm=0;ov.style.background='#010102';ov.style.opacity=.95;uvShow(root,.95);
+ A.tone(120,full?1.6:.8,'square',.018);
+ flutter(ov,full?1900:1000,1,function(v){uvShow(root,v)},null,.95);
 }
 function flickOnce(){
  if(LT.busy||reduce)return;
@@ -938,7 +932,7 @@ function vidModal(k){
  var v=$('vV');v.src=src;v.currentTime=0;v.muted=!S.sound;
  $('vW').className='vwrap '+V[2];$('vT1').textContent=V[0];$('vT2').textContent=V[1];$('vC').textContent=V[3];$('vX').textContent=L('✕ 닫기','✕ Close');
  $('vM').textContent=v.muted?'MUTED':'SOUND';
- $('mVid').classList.add('on');A.nz(.25,.2,3000,'highpass');var p=v.play();if(p&&p.catch)p.catch(function(){});
+ $('mVid').classList.add('on');A.tone(150,.07,'triangle',.05);setTimeout(function(){A.tone(95,.14,'sine',.06)},70);var p=v.play();if(p&&p.catch)p.catch(function(){});
  try{A.m&&A.m.gain.setTargetAtTime(.15,A.ctx.currentTime,.2)}catch(e){}
 }
 (function(){var v=$('vV');function z(n){n=Math.floor(n);return(n<600?'0':'')+Math.floor(n/60)+':'+(n%60<10?'0':'')+n%60}
