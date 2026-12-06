@@ -664,6 +664,8 @@ A.creak=function(){A.tone(140,1.4,'sawtooth',.07,300);A.nz(1.2,.05,1200,'bandpas
 A.stinger=function(){A.nz(.9,.6,3000,'highpass');[220,233,311,330].forEach(function(f){A.tone(f,1.4,'sawtooth',.14,f*.5)})};
 A.scratch=function(){A.nz(.5,.22,2800,'bandpass')};
 A.thud=function(){A.tone(70,.4,'sine',.5,35);A.nz(.2,.2,200)};
+A.voice=function(k){try{if(!S.sound)return;A.vc=A.vc||{};var key=k+'_'+(S.lang==='ko'?'ko':'en');if(A.vo&&!A.vo.paused){A.vo.pause()}var a=A.vc[key]||(A.vc[key]=new Audio('assets/vo/'+key+'.mp3'));a.currentTime=0;a.volume=1;A.vo=a;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}};
+A.voiceStop=function(){try{if(A.vo)A.vo.pause()}catch(e){}};
 A.whisper=function(t){try{if(!S.sound||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='ko'?'ko-KR':'en-US';u.rate=.55;u.pitch=.2;u.volume=.55;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}};
 A.hum=function(s){if(!A.ctx)return;try{var c=A.ctx,t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=100;f.type='bandpass';f.frequency.value=240;f.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.012,t+s*.4);g.gain.linearRampToValueAtTime(.05,t+s*.5);g.gain.linearRampToValueAtTime(.014,t+s+.6);g.gain.linearRampToValueAtTime(.0001,t+s+2.4);o.connect(f);f.connect(g);g.connect(A.m);o.start(t);o.stop(t+s+2.5)}catch(e){}};
 A.heart=function(on){clearInterval(A.hb);A.hb=null;if(on){A.hb=setInterval(function(){A.tone(58,.16,'sine',.45,40);setTimeout(function(){A.tone(52,.16,'sine',.35,36)},190)},820)}};
@@ -958,7 +960,7 @@ function lobbyGo(k){
  else if(k==='photo')popup('<h2>'+L('폴라로이드 · 세탁실 3번','Polaroid · Laundry dryer 3')+'</h2><p>'+L('3번 건조기 안을 찍은 사진. 유리 안쪽에 손바닥 자국이 있다. 뒷면에 "열지 마"라고 적혀 있다.','A photo of dryer 3. A palm print on the inside of the glass. "Do not open it" on the back.')+'</p>');
  else if(k==='news')popup('<h2>'+L('101동 소식','101 News')+'</h2><p>'+L('이 건물에는 관리인이 정한 규칙과 주민이 쓴 규칙이 함께 붙어 있습니다. 투표로 위에 오른 규칙만 공식 규칙이 됩니다.','Rules from the manager and rules written by residents hang side by side. Only voted rules become official.')+'</p><p>'+L('규칙을 어긴 주민의 이름은 명단에서 지워집니다. 지워진 주민은 다음 주민이 따를 규칙을 씁니다.','A resident who breaks a rule is erased from the list, and then writes the rule the next resident must follow.')+'</p><p>'+L('101동의 불이 모두 켜지면 다른 동이 보이기 시작합니다.','When every light of 101 is on, other buildings come into view.')+'</p><p style="font-family:var(--serif);font-weight:700">Read the rules. Write the next one.</p>');
  else if(k==='mail')popup('<h2>'+L('우편함','Mail')+'</h2><p style="font-family:var(--serif)">'+(S.erased?L('편지가 한 통 와 있다. 겉봉에 "'+esc(S.name)+'님께"라고 적혀 있다. 안에는 한 줄뿐이다. "아직도 12층에 계십니다."','A letter has come. The envelope reads "For '+esc(S.name)+'". One line inside: "You are still on floor 12."'):L('비어 있다. 위에 누군가의 휴대폰이 놓여 있다.','Empty. Someone left a phone on top.'))+'</p>');
- else if(k==='cam12'){A.whisper(S.name);A.nz(.8,.3,2000,'highpass');popup('<h2>CAM-04 · 12F</h2><p style="font-family:var(--serif)">'+(S.erased?L('복도 한가운데 누군가 서 있다. 카메라를 보고 있다. 화면 아래 이름표에 "'+esc(S.name)+'"이라고 적혀 있다.','Someone stands in the middle of the corridor, facing the camera. The tag at the bottom reads "'+esc(S.name)+'".'):L('이 건물에 12층은 없다. 그런데 카메라는 켜져 있다. 가끔 화면 너머에서 이름을 부르는 소리가 난다.','There is no floor 12. Yet the camera is on. Sometimes a voice calls a name behind the static.'))+'</p>')}
+ else if(k==='cam12'){A.voice('cam');A.nz(.8,.3,2000,'highpass');popup('<h2>CAM-04 · 12F</h2><p style="font-family:var(--serif)">'+(S.erased?L('복도 한가운데 누군가 서 있다. 카메라를 보고 있다. 화면 아래 이름표에 "'+esc(S.name)+'"이라고 적혀 있다.','Someone stands in the middle of the corridor, facing the camera. The tag at the bottom reads "'+esc(S.name)+'".'):L('이 건물에 12층은 없다. 그런데 카메라는 켜져 있다. 가끔 화면 너머에서 이름을 부르는 소리가 난다.','There is no floor 12. Yet the camera is on. Sometimes a voice calls a name behind the static.'))+'</p>')}
  else if(k==='coffee'){A.tone(180,.3,'sine',.08);toast(L('커피가 아직 따뜻하다.','The coffee is still warm.'))}
  else if(k==='keys')popup('<h2>'+L('열쇠 보관함','Key box')+'</h2><p>'+L('모든 집 열쇠가 걸려 있다. 7B 자리만 비어 있다. 아래에 연필로 "반납하지 말 것"이라고 쓰여 있다.','Every key hangs here except 7B. Pencilled below: "Do not return it."')+'</p>')
  else if(k==='lost')popup('<h2>'+L('분실물 상자','Lost & found')+'</h2><p>'+L('슬리퍼 한 짝. 안쪽에 "4B"라고 적혀 있다. 나머지 한 짝은 3번 건조기 앞에서 발견되었다고 한다.','One slipper, marked "4B" inside. The other was found in front of dryer 3.')+'</p>')
@@ -975,7 +977,7 @@ function wait(m,ms){return new Promise(function(res,rej){setTimeout(function(){m
 async function say(m,txt,cls){var p=document.createElement('p');if(cls)p.className=cls;$('out').appendChild(p);if(reduce){p.textContent=txt;return}for(var i=0;i<txt.length;i+=2){p.textContent=txt.slice(0,i+2);await wait(m,24)}}
 function clr(){$('out').innerHTML='';$('act').innerHTML=''}
 function choose(m,opts){return new Promise(function(res){var a=$('act');a.innerHTML='';opts.forEach(function(o,i){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(m!==tok)return;a.innerHTML='';res(i)};a.appendChild(b)})})}
-function stopAll(){iv.forEach(clearInterval);iv=[];if(keyH){document.removeEventListener('keydown',keyH);keyH=null}A.heart(0);A.tense(0);document.title='Anomaly Entry'}
+function stopAll(){A.voiceStop&&A.voiceStop();iv.forEach(clearInterval);iv=[];if(keyH){document.removeEventListener('keydown',keyH);keyH=null}A.heart(0);A.tense(0);document.title='Anomaly Entry'}
 function closeMission(){tok++;stopAll();$('fx').classList.remove('on');$('fx').innerHTML='';hideP('pMis');buildLobby();showP('pLob')}
 $('bMisBack').onclick=closeMission;
 var FIG='<g transform="rotate(6)"><ellipse cx="0" cy="-262" rx="19" ry="26" fill="#000"/><path d="M-22-240L22-240L44-70L20-6L-20-6L-44-70Z" fill="#000"/><path d="M-28-230L-72-46L-62-42L-24-205Z" fill="#000"/><path d="M28-230L72-46L62-42L24-205Z" fill="#000"/></g>';
@@ -1027,7 +1029,7 @@ async function violate(line,i){
   if(S.skipJS&&i===1&&$('hand')&&$('hand').classList.contains('reach')){S.skipJS=0}else{S.skipJS=0;await jumpScare(m)}
   var nm=S.name.split('').map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
   fx.innerHTML='<div class="nm" id="nmx">'+nm+'</div><div id="nmn" style="font-family:var(--serif);color:var(--warn);opacity:0;transition:opacity 1.4s">'+L('이름이 지워졌다.','Your name is erased.')+'</div>';
-  A.whisper(S.name);document.title=S.name+L(' — 지워짐',' — erased');
+  A.voice('gone');document.title=S.name+L(' — 지워짐',' — erased');
   await wait(m,900);
   var sp=document.querySelectorAll('#nmx span');
   for(var k=sp.length-1;k>=0;k--){sp[k].className='g';A.scratch();await wait(m,650)}
@@ -1083,7 +1085,7 @@ async function m1(m){
  $('dl').style.transform='translateX(-100%)';$('dr').style.transform='translateX(100%)';A.creak();
  await wait(m,1700);setFig(450,338,.13,1);
  await say(m,L('문이 열린다. 불 꺼진 복도 끝에 누가 서 있다.','The doors open. Someone stands at the end of the dark corridor.'));
- A.whisper(S.name);
+ A.voice('out');
  await say(m,L('"…'+S.name+'님. 내리세요."','"…'+S.name+'. Please step out."'),'red');
  var sc=mg('<div class="mg-hint" style="top:auto;bottom:10%">'+L('닫힘 버튼을 연타하세요 (스페이스바도 가능)','Mash the CLOSE button (or Space)')+'</div>'+meter(L('문 닫힘','DOORS'))+'<button class="mg-btn" id="mgc" style="left:73.6%;top:52%;width:4.4%;aspect-ratio:1">▶◀</button><div class="mg-zone" id="mgo" style="left:36%;top:20%;width:24%;height:70%"></div><button class="ntag" id="ntag" style="left:13%;top:80%"><b>NAME</b>'+S.name+'</button><div class="warn-edge" id="we"></div>');
  $('dl').style.transition=$('dr').style.transition='transform .15s linear';
@@ -1176,7 +1178,7 @@ async function m3(m){
  await say(m,L('문틈 안쪽에 누가 서 있다.','Someone is standing just inside the doorway.'),'dim');
  var sc=mg('<div class="mg-hint">'+L('부르는 동안엔 아무것도 하지 마세요 · 마우스도, 키보드도','While it calls, do nothing · no mouse, no keys')+'</div><div class="callsub" id="cs"></div><div class="mg-sub" id="ans"></div><div class="warn-edge" id="we"></div>');
  var calling=false,over=false,mv=0,lx=null,ly=null;
- var calls=[L('"…'+S.name+'?"','"…'+S.name+'?"'),L('"…'+S.name+'. 거기 있는 거 알아."','"…'+S.name+'. I know you are there."'),L('"대답해. 한 번만."','"Answer me. Just once."'),L('"…나야. 이리 와."','"…It\'s me. Come here."')];
+ var calls=[L('"…'+S.name+'? 거기 있어?"','"…'+S.name+'? Are you there?"'),L('"…'+S.name+'. 거기 있는 거 알아."','"…'+S.name+'. I know you are there."'),L('"대답해. 한 번만."','"Answer me. Just once."'),L('"…나야. 이리 와."','"…It\'s me. Come here."')];
  var bait=[[L('네?','Yes?'),L('누구세요?','Who is it?')],[L('…','…'),L('저 여기 있어요','I\'m here')],[L('네','Yes')],[L('엄마?','Mom?'),L('지금 갈게요','Coming')]];
  var FT=[[250,.16],[290,.3],[330,.46],[380,.7]];
  return new Promise(function(res){
@@ -1190,7 +1192,7 @@ async function m3(m){
     await wait(m,2400+Math.random()*1600);if(over)return;
     A.thud();setFig(450,FT[k][0],FT[k][1],1);$('we').classList.add('on');A.heart(1);flutter($('dark'),700,.5);
     await wait(m,650);if(over)return;
-    mv=0;lx=null;calling=true;$('cs').textContent=calls[k];$('cs').classList.add('on');A.whisper(S.name);document.title=S.name+'?';
+    mv=0;lx=null;calling=true;$('cs').textContent=calls[k];$('cs').classList.add('on');A.voice('c'+k);document.title=S.name+'?';
     $('ans').innerHTML=bait[k].map(function(b){return '<button>'+b+'</button>'}).join('');$('ans').querySelectorAll('button').forEach(function(b){b.onclick=function(){lose(L('"'+b.textContent+'" 대답이 새어 나왔다. 7번 규칙을 어겼다.','"'+b.textContent+'" slipped out. Rule 7 is broken.'))}});
     await wait(m,2600);if(over)return;calling=false;$('cs').classList.remove('on');$('ans').innerHTML='';$('we').classList.remove('on');document.title='Anomaly Entry';
     if(k===1)sayq(m,L('대답하지 않았다. 숨이 막힌다.','You did not answer. You can barely breathe.'),'dim');
