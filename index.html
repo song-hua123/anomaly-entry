@@ -9,7 +9,7 @@
 <meta property="og:title" content="Anomaly Entry">
 <meta property="og:description" content="101동에 입주하셨습니다. 규칙을 지키십시오.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://song-hua123.github.io/anomaly-entry/assets/og.jpg">
 <meta name="theme-color" content="#0a0907">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0907'/%3E%3Cpath d='M16 5L27 16L16 27L5 16Z' fill='none' stroke='%23e8c27a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23e24b4a'/%3E%3C/svg%3E">
 
@@ -396,6 +396,61 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .ntag b{display:block;font:700 clamp(7px,.6cqw,9px) var(--sans);letter-spacing:.15em;color:#8a2a22}
 .ntag:hover{filter:brightness(1);transform:rotate(-9deg) translateY(-3px)}
 .ntag.flip{transform:rotate(-9deg) rotateY(180deg)}.ntag.flip i{display:block;transform:rotateY(180deg);font-style:normal;font-family:var(--hand,var(--serif));color:#5a1a14}
+
+/* p13 */
+.lobby .hot .pin{display:none!important}
+#pLob .wrap,#pMis .wrap{max-width:none;margin:0;padding:12px;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#pLob .sw{position:relative;width:min(100%,calc((100vh - 64px)*2));overflow:hidden;border:1px solid var(--line)}
+#pLob .lobby{min-width:0;width:100%}
+#pLob .top,#pMis .top{position:absolute;left:12px;right:12px;top:10px;z-index:12;justify-content:flex-start;margin:0;pointer-events:none}
+#pLob .top>*,#pMis .top>*{pointer-events:auto}
+#pLob .top .who,#pMis .top .who{background:rgba(6,8,11,.72);padding:4px 10px;border:1px solid rgba(217,210,191,.18)}
+#pLob .rh{margin:0;text-align:center}
+#pMis .stage{position:relative;width:min(100%,calc((100vh - 200px)*2))}
+#pMis #scn{border:1px solid var(--line)}
+#pMis #scn .sc2{width:100%}
+#pMis .mhead{position:absolute;z-index:11;left:12px;top:52px;flex-direction:column;gap:6px;max-width:min(36%,400px);margin:0;pointer-events:none}
+#pMis .mhead .rule{min-width:0;font-size:clamp(12px,1.05vw,14px);padding:7px 12px;background:rgba(222,212,186,.9);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#pMis .strip{width:min(100%,calc((100vh - 200px)*2));display:flex;gap:16px;align-items:flex-end;height:150px}
+#pMis #out{flex:1;height:150px;min-height:0;margin:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+#pMis #out p{margin:1px 0}
+#pMis #act{margin:0;flex:0 1 auto;max-width:46%;justify-content:flex-end}
+@media (max-width:760px){#pMis .strip{flex-direction:column;align-items:stretch;height:auto}#pMis #out{height:130px}#pMis #act{max-width:none;justify-content:flex-start}#pMis .mhead{top:46px;max-width:60%}#pLob .sw{width:100%}}
+#gLang{position:fixed;top:12px;right:16px;z-index:60;font:600 11px var(--sans);letter-spacing:.1em;padding:6px 12px;background:rgba(6,8,11,.8);border:1px solid rgba(232,194,122,.55);color:#8b8571;cursor:pointer}
+#gLang b{color:var(--lamp);font-weight:700}#gLang i{font-style:normal;opacity:.45;margin:0 7px}
+#gLang:hover{border-color:var(--lamp);color:#d9d2bf}
+#bLang,#langIntro{display:none!important}
+.hud .nav{margin-right:118px}
+.mk.home{font:700 15px var(--sans);letter-spacing:.06em;padding:9px 20px 9px 16px;background:linear-gradient(#f0cf8a,#c39a52);color:#1a140c;border-color:#f8e2ac;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(232,194,122,.55);animation:homep 2.2s ease-in-out infinite;cursor:pointer}
+.mk.home i{font-style:normal;display:inline-block;margin-right:8px;animation:homea 1s ease-in-out infinite}
+.mk.home:hover{background:linear-gradient(#fbe0a4,#d6ac60);transform:translate(-50%,-100%) scale(1.06)}
+.mk.home:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#c39a52;border-bottom:0}
+@keyframes homep{50%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 38px rgba(232,194,122,.85)}}
+@keyframes homea{50%{transform:translateX(3px)}}
+#bl .bd{cursor:pointer}#bl .bd:hover{filter:brightness(1.18)}
+.stamp.hov{opacity:.3;transform:rotate(-17deg) scale(1.5) translate(8px,-16px);filter:blur(2.5px);transition:transform .85s cubic-bezier(.2,.7,.3,1),opacity .6s,filter .85s}
+.stamp.on{opacity:.92;transform:rotate(-12deg) scale(1);filter:blur(0);transition:transform .14s cubic-bezier(.7,0,1,.6),opacity .1s,filter .14s}
+.stamp.ink{opacity:.8;filter:blur(.35px);transition:opacity .7s,filter .7s}
+.pact.thump{animation:thump .3s ease-out}
+@keyframes thump{25%{transform:translateY(4px) scale(.994)}100%{transform:none}}
+.pact.folding>*{opacity:0;transition:opacity .35s}
+.pact.fold1,.pact.fold2{background-image:linear-gradient(transparent 32.5%,rgba(60,45,25,.25) 33.3%,transparent 34.2%,transparent 65.8%,rgba(60,45,25,.25) 66.6%,transparent 67.5%),linear-gradient(rgba(226,218,196,.86),rgba(214,204,178,.9)),url(assets/paper_tex.jpg)}
+.envl{background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
+.envl:before{z-index:4;pointer-events:none}
+.envl .back{position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,#cfc2a2,#b3a582);border:1px solid #a3946f;box-shadow:0 14px 40px rgba(0,0,0,.7)}
+.envl .flap{z-index:1}
+.envl.shut .flap{z-index:5}
+.envl .fp{position:absolute;z-index:2;background:linear-gradient(transparent 32%,rgba(60,45,25,.22) 33%,transparent 34%,transparent 66%,rgba(60,45,25,.22) 67%,transparent 68%),linear-gradient(rgba(232,224,203,.96),rgba(214,204,178,.96)),url(assets/paper_tex.jpg) center/cover;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.envl .pocket{position:absolute;inset:0;z-index:3;background:linear-gradient(160deg,#e6dcc2,#cbbf9f);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border:1px solid #a3946f}
+.envl .addr{z-index:6}.envl .seal{z-index:7}
+.dry{position:absolute;z-index:2;pointer-events:none;animation:vib .09s linear infinite}
+.dry.still{animation:none}
+.dryi{position:absolute;inset:0;border-radius:50%;overflow:hidden;filter:brightness(.6) sepia(.35) contrast(1.06)}
+.dryi .drm{position:absolute;left:-2%;top:-2%;width:104%;height:104%}
+.dryi .clp{position:absolute;left:50%;top:76%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.6))}
+.gls{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,238,205,.2),transparent 26%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 1.2cqw .4cqw rgba(0,0,0,.85)}
+@media (max-width:600px){.stamp{right:10px}}
+#pMis.on~#hud2 .tx{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -433,9 +488,8 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 
 <section class="page" id="pLob">
   <div class="wrap">
-    <div class="top"><button class="chip" id="bBack"></button><span class="who" id="rloc"></span></div>
-    <div class="sw"><div class="lobby" id="lobby"></div></div>
-    <p class="who" style="margin-top:8px" id="rhint"></p>
+    <div class="sw"><div class="top"><button class="chip" id="bBack"></button><span class="who" id="rloc"></span></div><div class="lobby" id="lobby"></div></div>
+    <p class="who rh" id="rhint"></p>
   </div>
 </section>
 
@@ -452,15 +506,15 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 
 <section class="page" id="pMis">
   <div class="wrap">
-    <div class="top"><button class="chip" id="bMisBack" data-ko="← 건물로" data-en="← Building"></button><span class="who"><span data-ko="거주자" data-en="Resident"></span>: <b id="who"></b></span></div>
+    <div class="stage"><div class="top"><button class="chip" id="bMisBack" data-ko="← 건물로" data-en="← Building"></button><span class="who"><span data-ko="거주자" data-en="Resident"></span>: <b id="who"></b></span></div>
     <div class="mhead" id="rule"></div>
-    <div id="scn"></div>
-    <div id="out" aria-live="polite"></div>
-    <div id="act"></div>
+    <div id="scn"></div></div>
+    <div class="strip"><div id="out" aria-live="polite"></div><div id="act"></div></div>
   </div>
 </section>
 
 <div id="hud2"><span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span><span class="tx lft"><span class="rec">● REC</span> <span id="hcam">CAM-00</span><br><span id="hloc">EXTERIOR</span></span><span class="tx rgt"><span id="hdate"></span><br><span id="htime"></span></span></div>
+<button class="chip" id="gLang" type="button" aria-label="Language / 언어"></button>
 <div class="modal on" id="mIntro">
   <div class="pact" id="pact"><button class="chip langsw" id="langIntro" type="button">EN</button>
     <div class="pk1" data-ko="101동 입주 규약" data-en="BUILDING 101 · RESIDENT AGREEMENT"></div>
@@ -525,6 +579,7 @@ A.stinger=function(){A.nz(.9,.6,3000,'highpass');[220,233,311,330].forEach(funct
 A.scratch=function(){A.nz(.5,.22,2800,'bandpass')};
 A.thud=function(){A.tone(70,.4,'sine',.5,35);A.nz(.2,.2,200)};
 A.whisper=function(t){try{if(!S.sound||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(t);u.lang=S.lang==='ko'?'ko-KR':'en-US';u.rate=.55;u.pitch=.2;u.volume=.55;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){}};
+A.hum=function(s){if(!A.ctx)return;try{var c=A.ctx,t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=100;f.type='bandpass';f.frequency.value=240;f.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.012,t+s*.4);g.gain.linearRampToValueAtTime(.05,t+s*.5);g.gain.linearRampToValueAtTime(.014,t+s+.6);g.gain.linearRampToValueAtTime(.0001,t+s+2.4);o.connect(f);f.connect(g);g.connect(A.m);o.start(t);o.stop(t+s+2.5)}catch(e){}};
 A.heart=function(on){clearInterval(A.hb);A.hb=null;if(on){A.hb=setInterval(function(){A.tone(58,.16,'sine',.45,40);setTimeout(function(){A.tone(52,.16,'sine',.35,36)},190)},820)}};
 A.tense=function(v){if(!A.ctx)return;try{var t=A.ctx.currentTime;A.f.frequency.linearRampToValueAtTime(200+v*500,t+1.5);A.g.gain.linearRampToValueAtTime(.08+v*.1,t+1.5);A.bg.gain.linearRampToValueAtTime(.003+v*.012,t+1.5)}catch(e){}};
 A.setOn=function(on){S.sound=on;if(A.m)A.m.gain.value=on?.9:0;if(!on){try{window.speechSynthesis.cancel()}catch(e){}}$('bSound').textContent=on?L('소리 끄기','Sound off'):L('소리 켜기','Sound on')};
@@ -572,8 +627,9 @@ function see(x,y){
  setHole(L,240);mkMarker(L);drawGround();return L}
 function light(L){
  L.st=2;L.el.setAttribute('opacity',1);setHole(L,360);
- for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++)see(L.x+dx,L.y+dy);
+ growFrom(L);
  refreshMarkers();paintWins(L);status()}
+function growFrom(L){var n=0;for(var k in lots)if(lots[k].st>=1)n++;if(n>=7)return;var sx=L.x?Math.sign(L.x):1,sy=L.y?Math.sign(L.y):1,c=[[L.x+sx*3,L.y+sy],[L.x+sx,L.y+sy*3],[L.x+sx*3,L.y-sy*2]];for(var i=0;i<c.length;i++){var q=lots[c[i][0]+','+c[i][1]];if(!q||q.st<1){var nl=see(c[i][0],c[i][1]);setTimeout(function(){toast(L('멀리서 건물 하나가 드러났다.','A building appears in the distance.'))},400);return}}}
 function drawGround(){
  var g=$('ground'),minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
  for(var k in lots){var L=lots[k];minx=Math.min(minx,L.x);maxx=Math.max(maxx,L.x);miny=Math.min(miny,L.y);maxy=Math.max(maxy,L.y)}
@@ -588,8 +644,8 @@ function mkMarker(L){
 }
 function refreshMarker(B){
  var b=B.mk;if(!b)return;
- b.className='mk'+(B.st<2?' dim':'')+(B===home&&!S.done[2]?' pulse':'');
- b.textContent=B===home?L('◇ 101동','◇ Building 101'):(B.st<2?L('◇ 미작성','◇ Unwritten'):L('◇ '+B.n+'동','◇ Building '+B.n));
+ b.className='mk'+(B===home?' home':'')+(B.st<2?' dim':'');
+ if(B===home)b.innerHTML='<i>▶</i>'+L('101동 들어가기','Enter Building 101');else b.textContent=B.st<2?L('◇ 미작성','◇ Unwritten'):L('◇ '+B.n+'동','◇ Building '+B.n);
 }
 function refreshMarkers(){for(var k in lots)refreshMarker(lots[k]);placeMarkers()}
 function place(wx,wy){return [vp.clientWidth/2+(wx-cam.x)*cam.z,vp.clientHeight/2+(wy-cam.y)*cam.z]}
@@ -612,15 +668,15 @@ function flyTo(x,y,z,ms){
  var s={x:cam.x,y:cam.y,z:cam.z},t0=performance.now();ms=reduce?1:ms||1600;
  (function f(t){var p=Math.min(1,(t-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;cam.x=s.x+(x-s.x)*e;cam.y=s.y+(y-s.y)*e;cam.z=s.z+(z-s.z)*e;applyCam();roughOff();if(p<1)requestAnimationFrame(f)})(t0);
 }
-var ptr={},pd=0,moved=0;
-vp.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.mk,.chip,.hud nav'))return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;vp.classList.add('drag');try{vp.setPointerCapture(e.pointerId)}catch(_){}
+var ptr={},pd=0,moved=0,downT=null;
+vp.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.mk,.chip,.hud nav'))return;ptr[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;downT=e.target;vp.classList.add('drag');try{vp.setPointerCapture(e.pointerId)}catch(_){}
  var ks=Object.keys(ptr);if(ks.length===2)pd=Math.hypot(ptr[ks[0]].x-ptr[ks[1]].x,ptr[ks[0]].y-ptr[ks[1]].y)});
 vp.addEventListener('pointermove',function(e){
  var p=ptr[e.pointerId];if(!p)return;var ks=Object.keys(ptr);
  if(ks.length===2){var a=ptr[ks[0]],b=ptr[ks[1]];p.x=e.clientX;p.y=e.clientY;var d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){cam.z*=d/pd}pd=d}
- else{cam.x-=(e.clientX-p.x)/cam.z;cam.y-=(e.clientY-p.y)/cam.z;p.x=e.clientX;p.y=e.clientY}
+ else{moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);cam.x-=(e.clientX-p.x)/cam.z;cam.y-=(e.clientY-p.y)/cam.z;p.x=e.clientX;p.y=e.clientY}
  clampCam();applyCam();roughOff()});
-function pend(e){delete ptr[e.pointerId];pd=0;if(!Object.keys(ptr).length)vp.classList.remove('drag')}
+function pend(e){var g=downT&&downT.closest?downT.closest('.bd'):null;if(g&&moved<7&&Object.keys(ptr).length===1&&e.type==='pointerup'){for(var k in lots)if(lots[k].el===g){A.init();A.tone(420,.12,'sine',.12);enter(lots[k]);break}}downT=null;delete ptr[e.pointerId];pd=0;if(!Object.keys(ptr).length)vp.classList.remove('drag')}
 vp.addEventListener('pointerup',pend);vp.addEventListener('pointercancel',pend);
 vp.addEventListener('wheel',function(e){e.preventDefault();cam.z*=Math.exp(-e.deltaY*.0012);clampCam();applyCam();roughOff()},{passive:false});
 window.addEventListener('resize',applyCam);
@@ -631,15 +687,15 @@ window.addEventListener('resize',applyCam);
 /* ===== pages ===== */
 var cur=null;
 function enter(L){
- if(L===home){S.room=S.room||'lobby';buildLobby();showP('pLob');A.tone(130,.5,'sine',.12);if(!S.seenPlan){S.seenPlan=1;setTimeout(function(){lobbyGo('plan')},500)}return}
+ if(L===home){S.room=S.room||'lobby';LT.warm=1;buildLobby();showP('pLob');A.tone(130,.5,'sine',.12);if(!S.seenPlan){S.seenPlan=1;setTimeout(function(){lobbyGo('plan')},500)}return}
  cur=L;buildRoom(L);showP('pRoom')
 }
-function stTxt(i){var d=S.done;if(d[i])return '<em class="ok">'+L('완료','Done')+'</em>';if(i===0||d[i-1])return '<em>'+L('미션 ','Mission ')+(i+1)+'</em>';return '<em>'+L('잠김','Locked')+'</em>'}
+function stTxt(i){var d=S.done;if(d[i])return '<em class="ok">'+L('완료','Done')+'</em>';return '<em>'+L('미션 ','Mission ')+(i+1)+'</em>'}
 function scr(k){var v=S.vid[k];return v?'<video src="'+v+'" muted loop autoplay playsinline></video>':''}
 function P(l,t,w,hh,r){return 'left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+hh+'%;--r:'+(r||0)+'deg'}
 function GO(id,l,t,txt){return '<button class="go" data-go="'+id+'" style="left:'+l+'%;top:'+t+'%">'+txt+'</button>'}
 function HB(b){return 'left:'+b[0]+'%;top:'+b[1]+'%;width:'+(b[2]-b[0])+'%;height:'+(b[3]-b[1])+'%'}
-function HOT(b,attr,inner,cls){var cp=(attr.match(/data-cp="([^"]+)"/)||[])[1];var hs=(attr.match(/data-hs="([^"]+)"/)||[])[1]||'';var act=/data-go/.test(attr)?L('들어가기','Enter'):/^(elev|laun|hall)$/.test(hs)?L('미션 시작','Start mission'):/^v-/.test(hs)?L('재생','Play'):L('살펴보기','Inspect');return '<button class="hot'+(cls?' '+cls:'')+'" '+attr+' data-act="▸ '+act+'" style="'+HB(b)+(cp?';clip-path:'+cp:'')+'"><span class="pin"></span><span class="brk"></span>'+(inner||'')+'</button>'}
+function HOT(b,attr,inner,cls){var cp=(attr.match(/data-cp="([^"]+)"/)||[])[1];var hs=(attr.match(/data-hs="([^"]+)"/)||[])[1]||'';var act=/data-go/.test(attr)?L('들어가기','Enter'):/^(elev|laun|hall)$/.test(hs)?L('미션 시작','Start mission'):/^v-/.test(hs)?L('재생','Play'):L('살펴보기','Inspect');return '<button class="hot'+(cls?' '+cls:'')+'" '+attr+' data-act="▸ '+act+'" style="'+HB(b)+(cp?';clip-path:'+cp:'')+'"><span class="brk"></span>'+(inner||'')+'</button>'}
 function TAG(t,sub,inn){return '<b class="tag'+(inn?' in':'')+'">'+t+(sub||'')+'</b>'}
 function FEED(room){return '<span class="feed" style="background-image:url(assets/'+room+'.jpg)"></span>'}
 var ROOMS={
@@ -677,13 +733,13 @@ var ROOMS={
    h+='<button class="ob paper pp" data-hs="plan" style="'+P(79,60,17,38,2)+'"><h4>'+L('오늘의 미션','Missions')+'</h4><p>'+(S.done[0]?'● ':'○ ')+L('엘리베이터','Elevator')+'</p><p>'+(S.done[1]?'● ':'○ ')+L('B1 세탁실','B1 laundry')+'</p><p>'+(S.done[2]?'● ':'○ ')+L('7층 7B','7F 7B')+'</p></button>';
    return h+'</div>'}},
  b1:{up:'lobby',bg:'room_b1',name:function(){return L('101동 · 지하 1층','Building 101 · Basement')},hint:function(){return L('세탁실이 두 번째 미션입니다.','The laundry room is the second mission.')},
-  html:function(){return HOT([0,20,22.5,90],'data-go="lobby"',TAG('▲ '+L('로비로','To lobby'),'',1))+HOT([40.8,22.5,62.3,85],'data-hs="laun"',TAG(L('세탁실','Laundry'),stTxt(1),1),!S.done[0]?'lock':'')+HOT([68,38.5,75,56],'data-hs="photo"')+HOT([74,56.5,94.5,87],'data-hs="lost"',TAG(L('분실물','Lost & found'),'',1))}},
+  html:function(){return HOT([0,20,22.5,90],'data-go="lobby"',TAG('▲ '+L('로비로','To lobby'),'',1))+HOT([40.8,22.5,62.3,85],'data-hs="laun"',TAG(L('세탁실','Laundry'),stTxt(1),1))+HOT([68,38.5,75,56],'data-hs="photo"')+HOT([74,56.5,94.5,87],'data-hs="lost"',TAG(L('분실물','Lost & found'),'',1))}},
  hall7:{up:'lobby',bg:'room_hall7',name:function(){return L('101동 · 7층 복도','Building 101 · Floor 7')},hint:function(){return L('복도 끝 7B 문 앞이 세 번째 미션입니다.','The door of 7B at the end is the third mission.')},
-  html:function(){return HOT([10,13.5,21,100],'data-hs="d7a" data-cp="polygon(0 0,100% 12%,95% 100%,0 100%)"',TAG('7A','',1))+HOT([79.5,13.5,90.2,100],'data-hs="d7c" data-cp="polygon(0 12%,100% 0,100% 100%,5% 100%)"',TAG('7C','',1))+HOT([45.3,35.5,54.8,72],'data-hs="hall"',TAG('7B',stTxt(2)),!S.done[1]?'lock':'')+GO('lobby',2,4,'▼ '+L('계단으로 로비','Stairs to lobby'))}}
+  html:function(){return HOT([10,13.5,21,100],'data-hs="d7a" data-cp="polygon(0 0,100% 12%,95% 100%,0 100%)"',TAG('7A','',1))+HOT([79.5,13.5,90.2,100],'data-hs="d7c" data-cp="polygon(0 12%,100% 0,100% 100%,5% 100%)"',TAG('7C','',1))+HOT([45.3,35.5,54.8,72],'data-hs="hall"',TAG('7B',stTxt(2)))+GO('lobby',2,4,'▼ '+L('계단으로 로비','Stairs to lobby'))}}
 };
 
 var LX={
- lobby:{uv:[[3,10,'DON\'T GET OFF AT 12',2.2,-3],[57,66,'4B was here',2.6,4],[80,24,'it counts the floors',1.8,-6]],ghost:[69,33,24]},
+ lobby:{lamp:'50% 6%',uv:[[3,10,'DON\'T GET OFF AT 12',2.2,-3],[57,66,'4B was here',2.6,4],[80,24,'it counts the floors',1.8,-6]],ghost:[69,33,24]},
  office:{uv:[[2,62,'I SAW 12 ON CAM 4',2.0,-4],[84,52,'don\'t return the 7B key',1.6,3]]},
  board:{uv:[[7,91,'the manager is not the one writing',1.9,-2],[66,92,'4B wrote rule 3',2.0,3]]},
  b1:{uv:[[63,18,'there were 4 dryers. now 3.',2.0,-3],[24,82,'don\'t look back',2.2,5]],ghost:[9,30,30]},
@@ -706,9 +762,16 @@ function flutter(ov,dur,depth,onLv,done,from){
 }
 function uvShow(root,v){root.querySelectorAll('.uv').forEach(function(e){e.style.opacity=Math.max(0,Math.min(1,(v-.25)*2.4)).toFixed(2)})}
 function lightsOn(root,ov){
- if(reduce){ov.style.opacity=0;return}
- A.nz(.06,.3,3000,'highpass');setTimeout(function(){A.tone(110,.4,'sine',.08)},250);
- ov.style.opacity=.92;flutter(ov,1500,1,function(v){uvShow(root,v)},null,.95);
+ if(!ov)return;if(reduce){ov.style.opacity=0;return}
+ var full=LT.warm;LT.warm=0;var dur=full?3400:1000,pos=root.id==='lobby'?((LX[S.room||'lobby']||{}).lamp||'50% 5%'):'50% 4%',t0=performance.now(),caught=0;
+ LT.busy=1;ov.style.background='#010102';ov.style.opacity=1;uvShow(root,1);
+ if(full){A.tone(2600,.02,'square',.025);setTimeout(function(){A.tone(2600,.02,'square',.02)},300);setTimeout(function(){A.tone(2400,.02,'square',.02)},820);A.hum&&A.hum(dur/1000)}else A.tone(110,.35,'sine',.05);
+ var k=full?.42:0;
+ (function f(t){var p=Math.min(1,(t-t0)/dur);
+  if(p<k){var q=p/k,a=.98;if(q>.2&&q<.26)a=.55;else if(q>.52&&q<.64)a=.38+Math.random()*.15;else if(q>.84&&q<.9)a=.6;ov.style.background='#010102';ov.style.opacity=a.toFixed(3);uvShow(root,a)}
+  else{if(full&&!caught){caught=1;A.nz(.08,.3,2200,'highpass')}var s2=k?(p-k)/(1-k):p,e=1-Math.pow(1-s2,3),rr=12+e*170,out=.97*(1-e*e),inn=Math.max(0,(full?.35:.2)*(1-e));
+   ov.style.opacity=1;ov.style.background='radial-gradient(ellipse 110% 85% at '+pos+',rgba(1,1,2,'+inn.toFixed(3)+') '+(rr*.3).toFixed(1)+'%,rgba(1,1,2,'+out.toFixed(3)+') '+rr.toFixed(1)+'%)';uvShow(root,out)}
+  if(p<1)requestAnimationFrame(f);else{ov.style.opacity=0;ov.style.background='#010102';uvShow(root,0);LT.busy=0}})(t0);
 }
 function flickOnce(){
  if(LT.busy||reduce)return;
@@ -759,7 +822,7 @@ function popup(h){$('popCard').innerHTML=h+'<button class="btn" id="popX">'+L('�
 function rulesHTML(){
  return '<h2>'+L('게시판','Board')+'</h2><p style="font-size:12px;color:#5d5845">'+L('샘플 규칙입니다. 내가 쓴 규칙은 아래에 붙습니다.','Sample rules. Rules you write are pinned below.')+'</p>'+
  home.rules.map(function(r,i){return '<div class="rc'+(r.hot?' hot':'')+(r.mine?' mine':'')+'" style="margin-top:8px"><span>'+(i+1)+'. '+esc(L(r.ko,r.en))+'<small>'+L('작성','by')+' '+esc(L(r.au[0],r.au[1]))+'</small></span><span class="v">▲ '+r.v+'</span></div>'}).join('')}
-function startM(i){if(i===1&&!S.done[0]){A.knock(1);toast(L('문이 잠겨 있다. 엘리베이터부터.','Locked. Start with the elevator.'));return}if(i===2&&!S.done[1]){A.knock(1);toast(L('복도 불이 꺼져 있다. 세탁실부터.','The hallway is dark. Start with the laundry room.'));return}hideP('mPop');openMission(i)}
+function startM(i){hideP('mPop');openMission(i)}
 function vidModal(k){
  var V={main:['TAPE 0001',L('101동 · 기록 영상','BUILDING 101 · RECORD'),'w',L('관리실 서랍에서 나온 테이프. 라벨에는 "입주 전에 볼 것"이라고만 적혀 있다.','A tape from the office drawer. The label only says "Watch before moving in."')],
   cctv:['CAM-03 · #0412',L('7F 복도 · 녹화','7F HALLWAY · REC'),'t',L('7층 복도 카메라에 남은 녹화. 시간은 매번 03:12에서 멈춘다.','Footage from the 7F camera. The clock always stops at 03:12.')],
@@ -785,7 +848,7 @@ function lobbyGo(k){
  else if(k.indexOf('v-')===0)vidModal(k.slice(2));
  else if(k==='plan'){
   var N=[[L('엘리베이터','Elevator'),L('4. 12층에서는 절대 내리지 마십시오.','4. Never get off at floor 12.')],[L('세탁실','Laundry room'),L('3분 안에 비우고, 건조기 문은 열지 마십시오.','Leave in 3 minutes. Never open a dryer.')],[L('7B 복도','7B hallway'),L('이름을 불러도 대답하지 마십시오.','Do not answer when your name is called.')]];
-  popup('<h2>'+L('오늘의 미션','Today\'s missions')+'</h2><p>'+L('룰을 지키면 101동의 창에 불이 켜집니다. 세 개를 다 켜면 밖으로 나갈 수 있습니다.','Follow the rule and a floor of 101 lights up. Light all three to go outside.')+'</p>'+N.map(function(n,i){var ok=i===0||S.done[i-1];return '<div class="mrow"><span><b>'+(i+1)+'. '+n[0]+'</b><small>'+n[1]+'</small></span><button class="btn'+(S.done[i]?' ghost':' lamp')+'" data-ms="'+i+'"'+(ok?'':' disabled style="opacity:.4"')+'>'+(S.done[i]?L('다시','Replay'):ok?L('시작','Start'):L('잠김','Locked'))+'</button></div>'}).join(''));
+  popup('<h2>'+L('오늘의 미션','Today\'s missions')+'</h2><p>'+L('룰을 지키면 101동의 창에 불이 켜집니다. 세 개를 다 켜면 밖으로 나갈 수 있습니다.','Follow the rule and a floor of 101 lights up. Light all three to go outside.')+'</p>'+N.map(function(n,i){var ok=true;return '<div class="mrow"><span><b>'+(i+1)+'. '+n[0]+'</b><small>'+n[1]+'</small></span><button class="btn'+(S.done[i]?' ghost':' lamp')+'" data-ms="'+i+'"'+(ok?'':' disabled style="opacity:.4"')+'>'+(S.done[i]?L('다시','Replay'):ok?L('시작','Start'):L('잠김','Locked'))+'</button></div>'}).join(''));
   document.querySelectorAll('[data-ms]').forEach(function(b){b.onclick=function(){startM(+b.getAttribute('data-ms'))}});
  }
  else if(k==='names')popup('<h2>'+L('입주민 명단','Residents')+'</h2><p style="font-family:var(--serif)">'+L('줄이 그어진 이름은 규칙을 어긴 사람입니다. 그들은 이제 규칙을 씁니다. 7B 칸은 언제나 비어 있습니다.','A struck-out name broke a rule. Those people now write the rules. The 7B line is always blank.')+'</p>'+(S.erased?'<p style="font-family:var(--hand);font-size:24px;color:#a32d2d">'+esc(S.name)+L(' — 지워짐',' — erased')+'</p>':''));
@@ -892,11 +955,12 @@ async function success(i,line){
  }catch(e){if(e!==CAN)console.error(e)}
 }
 function openWorld(){
- flyTo(home.wx,home.wy-120,.62,2600);
- setTimeout(function(){caption(L('12 / 12. 안개가 걷힌다.','12 / 12. The fog lifts.'),4200);A.nz(2,.5,300);A.tone(60,2.4,'sine',.5,30)},1200);
- setTimeout(function(){for(var dx=-1;dx<=1;dx++)for(var dy=-1;dy<=1;dy++)see(dx,dy);setHole(home,380);refreshMarkers();status()},1800);
- setTimeout(function(){caption(L('알고 보니 다른 건물도 있었다.','There were other buildings all along.'),4200)},5600);
- setTimeout(function(){toast(L('◇ 미작성 건물을 눌러 첫 규칙을 쓰세요.','Tap an unwritten ◇ and write its first rule.'))},9800);
+ var spots=[[-4,1],[4,-1],[1,4]],T=2600;
+ flyTo(home.wx,home.wy-120,.55,2400);
+ setTimeout(function(){caption(L('12 / 12. 안개가 걷힌다.','12 / 12. The fog lifts.'),3800);A.nz(2,.5,300);A.tone(60,2.4,'sine',.5,30);setHole(home,380)},1200);
+ spots.forEach(function(sp,i){setTimeout(function(){var B=see(sp[0],sp[1]);A.nz(1.2,.08,700);A.tone(90+i*14,1.4,'sine',.12,60);flyTo(B.wx,B.wy-110,.62,1900);refreshMarkers();status()},T+i*2300)});
+ setTimeout(function(){flyTo(home.wx,home.wy-120,.45,2400);caption(L('알고 보니 다른 건물도 있었다. 멀리, 띄엄띄엄.','There were other buildings all along. Far apart.'),4200)},T+spots.length*2300+400);
+ setTimeout(function(){toast(L('드래그해서 둘러보세요 · ◇ 미작성 건물을 눌러 첫 규칙을 쓰세요.','Drag to look around · tap an unwritten ◇ to write its first rule.'))},T+spots.length*2300+3600);
 }
 
 function mg(html){var sc=document.querySelector('#scn .sc2');var d=document.createElement('div');d.innerHTML=html;while(d.firstChild)sc.appendChild(d.firstChild);return sc}
@@ -919,7 +983,7 @@ async function m1(m){
  await say(m,L('문이 열린다. 불 꺼진 복도 끝에 누가 서 있다.','The doors open. Someone stands at the end of the dark corridor.'));
  A.whisper(S.name);
  await say(m,L('"…'+S.name+'님. 내리세요."','"…'+S.name+'. Please step out."'),'red');
- var sc=mg('<div class="mg-hint" style="top:auto;bottom:10%">'+L('닫힘 버튼을 연타하세요 (스페이스바도 가능)','Mash the CLOSE button (or Space)')+'</div>'+meter(L('문 닫힘','DOORS'))+'<button class="mg-btn" id="mgc" style="left:73.6%;top:52%;width:4.4%;aspect-ratio:1">▶◀</button><div class="mg-zone" id="mgo" style="left:36%;top:20%;width:24%;height:70%"></div><button class="ntag" id="ntag" style="left:28%;top:84%"><b>NAME</b>'+S.name+'</button><div class="warn-edge" id="we"></div>');
+ var sc=mg('<div class="mg-hint" style="top:auto;bottom:10%">'+L('닫힘 버튼을 연타하세요 (스페이스바도 가능)','Mash the CLOSE button (or Space)')+'</div>'+meter(L('문 닫힘','DOORS'))+'<button class="mg-btn" id="mgc" style="left:73.6%;top:52%;width:4.4%;aspect-ratio:1">▶◀</button><div class="mg-zone" id="mgo" style="left:36%;top:20%;width:24%;height:70%"></div><button class="ntag" id="ntag" style="left:13%;top:80%"><b>NAME</b>'+S.name+'</button><div class="warn-edge" id="we"></div>');
  $('dl').style.transition=$('dr').style.transition='transform .15s linear';
  var p=0,stage=0,over=false,last=performance.now(),T=[[450,350,.26],[450,372,.5],[450,420,1.1]],lines=[L('그것이 한 걸음 가까워졌다.','It takes a step closer.'),L('이제 얼굴이 보일 것 같은 거리다.','Close enough to see a face.')];
  return new Promise(function(res){
@@ -938,9 +1002,29 @@ async function m1(m){
    success(0,L('문이 닫히기 직전, 틈 사이로 흰 손가락이 보였다. 엘리베이터가 내려간다.','Just before the doors met, white fingers showed in the gap. The car descends.'));res()}
  });
 }
+function dryers(sc,m){
+ var D=[[18.2,52,1],[40.3,52,1.12],[84.6,52,.92]],R=6.3,run=true,list=[];
+ D.forEach(function(d,j){
+  var w=document.createElement('div');w.className='dry';w.style.cssText='left:'+(d[0]-R)+'%;top:'+(d[1]-R*2)+'%;width:'+(2*R)+'%;height:'+(4*R)+'%;animation-delay:-'+(j*.03)+'s';
+  w.innerHTML='<div class="dryi"><img class="drm" src="assets/drum.webp" alt=""><img class="clp" src="assets/cl_c.webp" alt=""><img class="clp" src="assets/cl_a.webp" alt=""><img class="clp" src="assets/cl_b.webp" alt=""></div><span class="gls"></span>';
+  sc.appendChild(w);
+  var cl=[].slice.call(w.querySelectorAll('.clp')).map(function(im,k){return {el:im,ph:100+k*38+j*21,st:'ride',rel:205+Math.random()*40,x:0,y:0,vy:0,rot:Math.random()*360,sz:[54,42,30][k]}});
+  list.push({w:w,drm:w.querySelector('.drm'),cl:cl,sp:d[2]*210,ang:j*70});
+ });
+ var last=performance.now();
+ (function f(t){if(!run||m!==tok||!sc.isConnected)return;var dt=Math.min(.05,(t-last)/1000);last=t;
+  list.forEach(function(Q){Q.ang+=Q.sp*dt;Q.drm.style.transform='rotate('+Q.ang.toFixed(1)+'deg)';
+   Q.cl.forEach(function(c){var r=.26;
+    if(c.st==='ride'){c.ph+=Q.sp*dt;c.rot+=Q.sp*dt*.55;var a=c.ph*Math.PI/180;c.x=Math.cos(a)*r;c.y=Math.sin(a)*r;if(c.ph>=c.rel){c.st='fall';c.vy=0}}
+    else{c.vy+=2.8*dt;c.y+=c.vy*dt;c.rot+=60*dt;var fl=Math.sqrt(Math.max(0,r*r-c.x*c.x));if(c.y>=fl){c.y=fl;c.st='ride';c.ph=Math.atan2(c.y,c.x)*180/Math.PI;if(c.ph<0)c.ph+=360;c.rel=200+Math.random()*50}}
+    c.el.style.left=(50+c.x*100).toFixed(2)+'%';c.el.style.top=(50+c.y*100).toFixed(2)+'%';c.el.style.width=c.sz+'%';c.el.style.transform='translate(-50%,-50%) rotate('+c.rot.toFixed(1)+'deg)'});
+  });
+  requestAnimationFrame(f)})(last);
+ return function(){run=false;list.forEach(function(Q){Q.w.classList.add('still')})};
+}
 async function m2(m){
  setRuleF(function(){return [L('2. 3분 안에 세탁실을 비우십시오.','2. Leave the laundry room within three minutes.'),L('3. 건조기 소리가 들리면 문을 열지 마십시오.','3. Do not open a dryer door when you hear it.')]});A.tense(.3);
- var sc=mg('<span class="drum vib" style="left:10.4%;top:38%;width:14.6%;height:29.2%"><i></i></span><span class="drum vib slow" style="left:32.9%;top:37.5%;width:14.6%;height:29.2%"><i></i></span><span class="drum vib" style="left:77.7%;top:37.5%;width:14.6%;height:29.2%"><i></i></span>');
+ var sc=mg(''),stopD=dryers(sc,m);
  var hum=setInterval(function(){if(m!==tok){clearInterval(hum);return}A.nz(1.2,.05,140)},1000);iv.push(hum);
  await say(m,L('세탁실. 건조기 세 대가 웅웅거리며 돌아간다. 3번 건조기만 조용하다.','The laundry room. Three dryers hum and tumble. Only dryer 3 is silent.'));
  await say(m,L('바닥에 흩어진 빨래를 챙겨서 나가야 한다.','You need to gather the laundry on the floor and leave.'),'dim');
@@ -948,7 +1032,7 @@ async function m2(m){
   '<img class="cloth" data-c="0" src="assets/cloth0.webp" style="left:6%;top:80%;width:11%" alt=""><img class="cloth" data-c="1" src="assets/cloth1.webp" style="left:61%;top:84%;width:9%" alt=""><img class="cloth" data-c="2" src="assets/cloth2.webp" style="left:74%;top:76%;width:22%" alt="">');
  var n=0,left=20,over=false,knocks=0;
  return new Promise(function(res){
-  function end(ok,line){if(over)return;over=true;clearInterval(T);clearInterval(K);sc.querySelectorAll('.cloth,.basket,.lure,.mg-hint').forEach(function(x){x.remove()});sc.querySelectorAll('.drum').forEach(function(d){d.classList.add('stop');d.classList.remove('vib')});if(ok)success(1,line);else violate(line,1);res()}
+  function end(ok,line){if(over)return;over=true;clearInterval(T);clearInterval(K);sc.querySelectorAll('.cloth,.basket,.lure,.mg-hint').forEach(function(x){x.remove()});stopD();if(ok)success(1,line);else violate(line,1);res()}
   $('mgm').style.width='100%';
   var T=setInterval(function(){if(m!==tok){clearInterval(T);return}left-=.1;$('mgm').style.width=Math.max(0,left/20*100)+'%';if(Math.abs(left-8)<.05){A.heart(1);sayq(m,L('형광등이 깜빡인다. 시간이 얼마 없다.','The lights flicker. Not much time.'),'dim')}if(left<=0)end(false,L('시간이 지났다. 천장 불이 한꺼번에 꺼진다. 2번 규칙을 어겼다.','Time is up. The ceiling lights die at once. Rule 2 is broken.'))},100);iv.push(T);
   var K=setInterval(function(){if(m!==tok||over)return;knocks++;A.knock(2+Math.floor(Math.random()*2));var d=$('d3');d.style.animation='none';void d.offsetWidth;d.style.animation='sk .35s linear 3';var lu=$('lure');lu&&lu.classList.add('on');setTimeout(function(){var l2=$('lure');l2&&l2.classList.remove('on')},1300);
@@ -1007,7 +1091,7 @@ function applyLang(){
  if($('pRoom').classList.contains('on')&&cur)buildRoom(cur);
  if($('pMis').classList.contains('on')&&S.ruleFn)setRule(S.ruleFn());
  if($('mPop').classList.contains('on'))hideP('mPop');
- var lb=$('langIntro');if(lb)lb.textContent=S.lang==='ko'?'EN':'KO';
+ var lb=$('langIntro');if(lb)lb.textContent=S.lang==='ko'?'EN':'KO';$('gLang').innerHTML=S.lang==='ko'?'<b>한국어</b><i>/</i>EN':'한국어<i>/</i><b>EN</b>';
 }
 
 var CAMN={lobby:['CAM-01','1F LOBBY'],office:['CAM-05','1F OFFICE'],board:['CAM-06','1F BOARD'],b1:['CAM-02','B1 CORRIDOR'],hall7:['CAM-03','7F HALLWAY']};
@@ -1028,29 +1112,39 @@ setInterval(function(){
 
 
 function deliverLetter(){
- var p=$('pact'),r=p.getBoundingClientRect(),mi=$('mIntro');
- A.nz(.35,.25,2500,'bandpass');p.classList.add('fold1');
- setTimeout(function(){A.nz(.3,.22,2200,'bandpass');p.classList.add('fold2')},520);
+ var p=$('pact'),mi=$('mIntro'),r0=p.getBoundingClientRect();
+ S.name=cleanName($('nm').value)||L('거주자','Resident');
+ var w=Math.min(320,r0.width*.66),h=w*.6,cx=r0.left+r0.width/2,cy=r0.top+r0.height*.56;
+ var e=document.createElement('div');e.className='envl open';
+ e.innerHTML='<span class="back"></span><span class="flap"></span><span class="fp"></span><span class="pocket"></span><span class="addr">'+esc(S.name)+L(' 님 · 101동',' · Bldg 101')+'</span><span class="seal">'+L('승인','OK')+'</span>';
+ e.style.cssText='left:'+(cx-w/2)+'px;top:'+(window.innerHeight+30)+'px;width:'+w+'px;height:'+h+'px';
+ mi.appendChild(e);
+ p.classList.add('folding');A.nz(.35,.25,2500,'bandpass');p.classList.add('fold1');
+ setTimeout(function(){A.nz(.3,.22,2200,'bandpass');p.classList.add('fold2')},560);
+ setTimeout(function(){e.style.transition='top .75s cubic-bezier(.2,.85,.3,1)';e.style.top=(cy-h/2+h*.3)+'px';A.nz(.6,.06,500)},420);
  setTimeout(function(){
-  var e=document.createElement('div');e.className='envl';e.innerHTML='<span class="flap"></span><span class="seal">'+L('승인','OK')+'</span><span class="addr">'+esc(S.name||$('nm').value)+L(' 님 · 101동',' · Bldg 101')+'</span>';
-  var w=Math.min(300,r.width*.6),h=w*.62;e.style.cssText='left:'+(r.left+r.width/2-w/2)+'px;top:'+(r.top+r.height/2-h/2)+'px;width:'+w+'px;height:'+h+'px';
-  mi.appendChild(e);p.style.visibility='hidden';
-  setTimeout(function(){e.classList.add('shut');A.thud();},120);
-  S.name=cleanName($('nm').value)||L('거주자','Resident');
-  var z=Math.max(.7,Math.min(1.1,vp.clientWidth/1000));cam.z=z;cam.x=home.wx;cam.y=home.wy-110;applyCam();
-  setTimeout(function(){
-   mi.classList.add('fadeout');
-   var tp=place(home.wx-30,home.wy-60),tx=tp[0]-w/2,ty=tp[1]-h/2;
-   e.style.transition='left 1.6s cubic-bezier(.5,0,.3,1),top 1.6s cubic-bezier(.7,-.4,.4,1),transform 1.6s cubic-bezier(.5,0,.3,1),opacity .3s 1.45s';
-   e.style.left=tx+'px';e.style.top=ty+'px';e.style.transform='scale(.12) rotate(-14deg)';e.style.opacity=0;
-   A.nz(1.4,.08,900);
-  },900);
-  setTimeout(function(){A.knock(1);A.tone(900,.12,'square',.03);setTimeout(function(){A.ding()},500);
-   home.glow.setAttribute('opacity',.25);setTimeout(function(){home.glow.setAttribute('opacity',0)},900);
-   flyTo(home.wx,home.wy-110,cam.z*1.08,2600);
-   setTimeout(function(){caption(L('101동으로 입주 통지서가 배달되었습니다. 오늘부터 당신은 이 건물의 거주자입니다.','Your move-in notice has been delivered to Building 101. From today, you live here.'),5200)},600)},2550);
-  setTimeout(function(){hideP('mIntro');mi.classList.remove('fadeout');e.remove()},3100);
- },1050);
+  var r=p.getBoundingClientRect(),er=e.getBoundingClientRect(),fp=e.querySelector('.fp');
+  fp.style.cssText='left:'+(r.left-er.left)+'px;top:'+(r.top-er.top)+'px;width:'+r.width+'px;height:'+r.height+'px';
+  p.style.visibility='hidden';void fp.offsetWidth;
+  fp.style.transition='left .6s cubic-bezier(.5,0,.4,1),top .6s cubic-bezier(.5,0,.4,1),width .6s cubic-bezier(.5,0,.4,1),height .6s cubic-bezier(.5,0,.4,1)';
+  fp.style.left=(w*.06)+'px';fp.style.width=(w*.88)+'px';fp.style.top=(h*.14)+'px';fp.style.height=(h*.72)+'px';A.nz(.5,.16,1500,'bandpass');
+  e.style.transition='top .6s ease';e.style.top=(cy-h/2)+'px';
+ },1200);
+ setTimeout(function(){e.classList.remove('open');e.classList.add('shut');A.tone(260,.14,'triangle',.07)},1950);
+ setTimeout(function(){A.thud();A.tone(120,.3,'sine',.2,60)},2420);
+ setTimeout(function(){var z=Math.max(.7,Math.min(1.1,vp.clientWidth/1000));cam.z=z;cam.x=home.wx;cam.y=home.wy-110;applyCam()},2700);
+ setTimeout(function(){
+  mi.classList.add('fadeout');
+  var tp=place(home.wx-30,home.wy-60),tx=tp[0]-w/2,ty=tp[1]-h/2;
+  e.style.transition='left 1.6s cubic-bezier(.5,0,.3,1),top 1.6s cubic-bezier(.7,-.4,.4,1),transform 1.6s cubic-bezier(.5,0,.3,1),opacity .3s 1.45s';
+  e.style.left=tx+'px';e.style.top=ty+'px';e.style.transform='scale(.12) rotate(-14deg)';e.style.opacity=0;
+  A.nz(1.4,.08,900);
+ },2900);
+ setTimeout(function(){A.knock(1);A.tone(900,.12,'square',.03);setTimeout(function(){A.ding()},500);
+  home.glow.setAttribute('opacity',.25);setTimeout(function(){home.glow.setAttribute('opacity',0)},900);
+  flyTo(home.wx,home.wy-110,cam.z*1.08,2600);
+  setTimeout(function(){caption(L('101동으로 입주 통지서가 배달되었습니다. 오늘부터 당신은 이 건물의 거주자입니다.','Your move-in notice has been delivered to Building 101. From today, you live here.'),5200)},600)},4550);
+ setTimeout(function(){hideP('mIntro');mi.classList.remove('fadeout');e.remove()},5100);
 }
 function startWorld(){
  S.name=cleanName($('nm').value)||L('거주자','Resident');A.init();
@@ -1064,11 +1158,16 @@ function enterWorld(){
  cam.z=Math.max(.7,Math.min(1.1,vp.clientWidth/1000));applyCam();
  flyTo(home.wx,home.wy-110,cam.z,1800);caption(L('당신은 이 건물의 거주자입니다.','You live in this building.'),3600);
 };
-var signed=0;$('bIn').onclick=function(){if(signed)return;signed=1;A.init();var n=$('nm');if(!n.value.trim())n.value=L('거주자','Resident');n.readOnly=true;A.scratch();setTimeout(function(){$('stamp').classList.add('on');A.thud&&A.thud();A.tone(70,.5,'sine',.5,35)},450);setTimeout(deliverLetter,1500)};
+var signed=0;$('bIn').onclick=function(){if(signed)return;signed=1;A.init();var n=$('nm');if(!n.value.trim())n.value=L('거주자','Resident');n.readOnly=true;A.scratch();var st=$('stamp'),P=1400;
+ setTimeout(function(){st.classList.add('hov');A.tone(160,.7,'sine',.035,110)},520);
+ setTimeout(function(){st.classList.remove('hov');st.classList.add('on')},P);
+ setTimeout(function(){A.thud();A.tone(70,.6,'sine',.55,35);A.nz(.14,.4,900);var p=$('pact');p.classList.add('thump');setTimeout(function(){p.classList.remove('thump')},300)},P+140);
+ setTimeout(function(){st.classList.add('ink')},P+420);
+ setTimeout(deliverLetter,P+1300)};
 $('langIntro').onclick=function(){S.lang=S.lang==='ko'?'en':'ko';applyLang()};
 $('nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('bIn').click()});
 $('bSound').onclick=function(){A.init();A.setOn(!S.sound)};
-$('bLang').onclick=function(){S.lang=S.lang==='ko'?'en':'ko';applyLang()};
+$('bLang').onclick=$('gLang').onclick=function(){S.lang=S.lang==='ko'?'en':'ko';A.tone&&A.tone(900,.05,'sine',.05);applyLang()};
 $('bBrand').onclick=function(){popup('<h2>Anomaly Entry</h2><p>'+L('낡은 아파트 한 동에서 시작하는 호러 IP. 텍스트 웹게임으로 입장해 규칙을 읽고, 직접 쓰고, 투표합니다.','A horror IP that begins in one old apartment building. Enter through a text web game: read the rules, write your own, and vote.')+'</p><p>'+L('규칙을 어기면 이름이 지워지고, 지워진 사람은 다음 주민이 따를 규칙을 씁니다. 투표로 올라온 규칙만 이 세계에 들어옵니다.','Break a rule and your name is erased. The erased write the rule the next resident must obey. Only voted rules enter this world.')+'</p><p style="font-family:var(--serif);font-weight:700">Read the rules. Write the next one.</p>')};
 document.addEventListener('visibilitychange',function(){try{if(A.ctx){document.hidden?A.ctx.suspend():A.ctx.resume()}}catch(e){}});
 home=getLot(0,0);home.wx=0;home.wy=0;home.st=2;home.n=101;home.rules=S.home.rules;drawBuilding(home);home.el.setAttribute('opacity',1);setHole(home,300);mkMarker(home);drawGround();
