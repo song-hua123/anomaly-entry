@@ -433,7 +433,7 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .stamp.ink{opacity:.8;filter:blur(.35px);transition:opacity .7s,filter .7s}
 .pact.thump{animation:thump .3s ease-out}
 @keyframes thump{25%{transform:translateY(4px) scale(.994)}100%{transform:none}}
-.pact.folding>*{opacity:0;transition:opacity .35s}
+.pact.folding>*:not(.stamp){opacity:0;transition:opacity .35s}
 .pact.fold1,.pact.fold2{background-image:linear-gradient(transparent 32.5%,rgba(60,45,25,.25) 33.3%,transparent 34.2%,transparent 65.8%,rgba(60,45,25,.25) 66.6%,transparent 67.5%),linear-gradient(rgba(226,218,196,.86),rgba(214,204,178,.9)),url(assets/paper_tex.jpg)}
 .envl{background:none!important;border:0!important;box-shadow:none!important;overflow:visible}
 .envl:before{z-index:4;pointer-events:none}
@@ -449,6 +449,21 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .dryi .drm{position:absolute;left:-2%;top:-2%;width:104%;height:104%}
 .dryi .clp{position:absolute;left:50%;top:76%;height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.6))}
 .gls{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,238,205,.2),transparent 26%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 1.2cqw .4cqw rgba(0,0,0,.85)}
+
+.fold{position:fixed;perspective:1600px;transform-style:preserve-3d;transform-origin:50% 50%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+.fold .pn{position:absolute;left:0;width:100%;height:33.34%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.55,0,.3,1)}
+.fold .pn1{top:0;transform-origin:50% 100%;z-index:2}.fold .pn2{top:33.33%;z-index:1}.fold .pn3{top:66.66%;transform-origin:50% 0;z-index:3}
+.fold .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fold .f{background-image:linear-gradient(rgba(226,218,196,.86),rgba(214,204,178,.9)),url(assets/paper_tex.jpg);background-size:100% 300%,100% 300%}
+.fold .pn1 .f{background-position:0 0,0 0}.fold .pn2 .f{background-position:0 50%,0 50%}.fold .pn3 .f{background-position:0 100%,0 100%}
+.fold .b{transform:rotateX(180deg);background:linear-gradient(rgba(206,196,170,.95),rgba(196,185,158,.95)),url(assets/paper_tex.jpg) center/cover}
+.fold .stamp{opacity:.8}
+.fold.f3 .pn3{transform:rotateX(178deg) translateZ(1px)}
+.fold.f1 .pn1{transform:rotateX(-178deg) translateZ(2px)}
+.fold.f3 .pn2 .f,.fold.f1 .pn2 .f{box-shadow:inset 0 -6px 10px -6px rgba(60,45,25,.35)}
+.envl:before{display:none}
+.envl .pocket{filter:drop-shadow(0 -2px 2px rgba(60,45,25,.3))}
+.envl .fp{background:linear-gradient(rgba(206,196,170,.98),rgba(196,185,158,.98)),url(assets/paper_tex.jpg) center/cover!important;box-shadow:0 2px 5px rgba(0,0,0,.35)}
 @media (max-width:600px){.stamp{right:10px}}
 #pMis.on~#hud2 .tx{display:none}
 .pile{background:none}
@@ -1268,39 +1283,50 @@ setInterval(function(){
 
 
 function deliverLetter(){
- var p=$('pact'),mi=$('mIntro'),r0=p.getBoundingClientRect();
+ var p=$('pact'),mi=$('mIntro'),r0=p.getBoundingClientRect(),W=r0.width,H=r0.height;
  S.name=cleanName($('nm').value)||L('거주자','Resident');setTimeout(function(){TTS.load();TTS.prepAll()},1500);
- var w=Math.min(320,r0.width*.66),h=w*.6,cx=r0.left+r0.width/2,cy=r0.top+r0.height*.56;
+ // envelope waits below the screen
+ var ew=Math.min(340,W*.72),eh=ew*.6,ex=r0.left+W/2-ew/2,ey=Math.min(window.innerHeight-eh-24,r0.top+H*.62);
  var e=document.createElement('div');e.className='envl open';
  e.innerHTML='<span class="back"></span><span class="flap"></span><span class="fp"></span><span class="pocket"></span><span class="addr">'+esc(S.name)+L(' 님 · 101동',' · Bldg 101')+'</span><span class="seal">'+L('승인','OK')+'</span>';
- e.style.cssText='left:'+(cx-w/2)+'px;top:'+(window.innerHeight+30)+'px;width:'+w+'px;height:'+h+'px';
+ e.style.cssText='left:'+ex+'px;top:'+(window.innerHeight+30)+'px;width:'+ew+'px;height:'+eh+'px;z-index:31';
  mi.appendChild(e);
- p.classList.add('folding');A.nz(.35,.25,2500,'bandpass');p.classList.add('fold1');
- setTimeout(function(){A.nz(.3,.22,2200,'bandpass');p.classList.add('fold2')},560);
- setTimeout(function(){e.style.transition='top .75s cubic-bezier(.2,.85,.3,1)';e.style.top=(cy-h/2+h*.3)+'px';A.nz(.6,.06,500)},420);
- setTimeout(function(){
-  var r=p.getBoundingClientRect(),er=e.getBoundingClientRect(),fp=e.querySelector('.fp');
-  fp.style.cssText='left:'+(r.left-er.left)+'px;top:'+(r.top-er.top)+'px;width:'+r.width+'px;height:'+r.height+'px';
-  p.style.visibility='hidden';void fp.offsetWidth;
-  fp.style.transition='left .6s cubic-bezier(.5,0,.4,1),top .6s cubic-bezier(.5,0,.4,1),width .6s cubic-bezier(.5,0,.4,1),height .6s cubic-bezier(.5,0,.4,1)';
-  fp.style.left=(w*.06)+'px';fp.style.width=(w*.88)+'px';fp.style.top=(h*.14)+'px';fp.style.height=(h*.72)+'px';A.nz(.5,.16,1500,'bandpass');
-  e.style.transition='top .6s ease';e.style.top=(cy-h/2)+'px';
- },1200);
- setTimeout(function(){e.classList.remove('open');e.classList.add('shut');A.tone(260,.14,'triangle',.07)},1950);
- setTimeout(function(){A.thud();A.tone(120,.3,'sine',.2,60)},2420);
- setTimeout(function(){var z=Math.max(.7,Math.min(1.1,vp.clientWidth/1000));cam.z=z;cam.x=home.wx;cam.y=home.wy-110;applyCam()},2700);
+ // 1. text fades, the stamp stays
+ p.classList.add('folding');
+ // 2. swap the sheet for a three-panel copy at the exact same spot
+ var st=p.querySelector('.stamp'),f=document.createElement('div');f.className='fold';
+ f.style.cssText='left:'+r0.left+'px;top:'+r0.top+'px;width:'+W+'px;height:'+H+'px;z-index:32';
+ var si=st?Math.min(2,Math.max(0,Math.floor((st.offsetTop+st.offsetHeight/2)/(H/3)))):-1;
+ f.innerHTML=[0,1,2].map(function(k){return '<div class="pn pn'+(k+1)+'"><div class="fc f"></div><div class="fc b"></div></div>'}).join('');
+ if(st){var c=st.cloneNode(true);c.removeAttribute('id');c.style.cssText='left:'+st.offsetLeft+'px;top:'+(st.offsetTop-si*H/3)+'px;right:auto;bottom:auto;margin:0';f.querySelectorAll('.pn')[si].querySelector('.f').appendChild(c)}
+ setTimeout(function(){mi.appendChild(f);p.style.visibility='hidden'},420);
+ // 3. bottom third folds up, then top third folds down
+ setTimeout(function(){f.classList.add('f3');A.nz(.32,.22,2400,'bandpass')},520);
+ setTimeout(function(){f.classList.add('f1');A.nz(.3,.2,2100,'bandpass')},1120);
+ // envelope rises underneath while the sheet folds
+ setTimeout(function(){e.style.transition='top .8s cubic-bezier(.2,.85,.3,1)';e.style.top=ey+'px';A.nz(.6,.05,500)},700);
+ // 4. folded packet shrinks onto the envelope mouth
+ var sc=ew*.86/W,pcx=ex+ew/2,pcy0=r0.top+H/2;
+ setTimeout(function(){f.style.transition='transform .55s cubic-bezier(.45,0,.3,1)';f.style.transform='translate('+(pcx-(r0.left+W/2))+'px,'+(ey-H/3*sc*.35-pcy0)+'px) scale('+sc+')'},1750);
+ // 5. hand the packet to the envelope and slide it into the pocket
+ setTimeout(function(){var fp=e.querySelector('.fp'),pw=W*sc,ph=H/3*sc,er=e.getBoundingClientRect();
+  var top=(ey-H/3*sc*.35)-ph/2-er.top;fp.style.cssText='left:'+(ew-pw)/2+'px;top:'+top+'px;width:'+pw+'px;height:'+ph+'px';f.remove();void fp.offsetWidth;
+  fp.style.transition='top .55s cubic-bezier(.5,0,.35,1)';fp.style.top=(eh*.2)+'px';A.nz(.5,.14,1500,'bandpass')},2330);
+ setTimeout(function(){e.classList.remove('open');e.classList.add('shut');A.tone(260,.14,'triangle',.07)},2950);
+ setTimeout(function(){A.thud();A.tone(120,.3,'sine',.2,60)},3420);
+ setTimeout(function(){var z=Math.max(.7,Math.min(1.1,vp.clientWidth/1000));cam.z=z;cam.x=home.wx;cam.y=home.wy-110;applyCam()},3700);
  setTimeout(function(){
   mi.classList.add('fadeout');
-  var tp=place(home.wx-30,home.wy-60),tx=tp[0]-w/2,ty=tp[1]-h/2;
+  var tp=place(home.wx-30,home.wy-60),tx=tp[0]-ew/2,ty=tp[1]-eh/2;
   e.style.transition='left 1.6s cubic-bezier(.5,0,.3,1),top 1.6s cubic-bezier(.7,-.4,.4,1),transform 1.6s cubic-bezier(.5,0,.3,1),opacity .3s 1.45s';
   e.style.left=tx+'px';e.style.top=ty+'px';e.style.transform='scale(.12) rotate(-14deg)';e.style.opacity=0;
   A.nz(1.4,.08,900);
- },2900);
+ },3900);
  setTimeout(function(){A.knock(1);A.tone(900,.12,'square',.03);setTimeout(function(){A.ding()},500);
   home.glow.setAttribute('opacity',.25);setTimeout(function(){home.glow.setAttribute('opacity',0)},900);
   flyTo(home.wx,home.wy-110,cam.z*1.08,2600);
-  setTimeout(function(){caption(L('101동으로 입주 통지서가 배달되었습니다. 오늘부터 당신은 이 건물의 거주자입니다.','Your move-in notice has been delivered to Building 101. From today, you live here.'),5200)},600)},4550);
- setTimeout(function(){hideP('mIntro');mi.classList.remove('fadeout');e.remove()},5100);
+  setTimeout(function(){caption(L('101동으로 입주 통지서가 배달되었습니다. 오늘부터 당신은 이 건물의 거주자입니다.','Your move-in notice has been delivered to Building 101. From today, you live here.'),5200)},600)},5550);
+ setTimeout(function(){hideP('mIntro');mi.classList.remove('fadeout');e.remove()},6100);
 }
 function startWorld(){
  S.name=cleanName($('nm').value)||L('거주자','Resident');A.init();
@@ -1317,7 +1343,7 @@ function enterWorld(){
 var signed=0;$('bIn').onclick=function(){if(signed)return;signed=1;A.init();var n=$('nm');if(!n.value.trim())n.value=L('거주자','Resident');n.readOnly=true;A.scratch();var st=$('stamp'),P=1400;
  setTimeout(function(){st.classList.add('hov');A.tone(160,.7,'sine',.035,110)},520);
  setTimeout(function(){st.classList.remove('hov');st.classList.add('on')},P);
- setTimeout(function(){A.thud();A.tone(70,.6,'sine',.55,35);A.nz(.14,.4,900);var p=$('pact');p.classList.add('thump');setTimeout(function(){p.classList.remove('thump')},300)},P+140);
+ setTimeout(function(){A.thud();A.tone(70,.6,'sine',.55,35);A.nz(.14,.4,900);var p=$('pact');try{p.animate([{transform:'none'},{transform:'translateY(4px) scale(.994)',offset:.25},{transform:'none'}],{duration:300,easing:'ease-out'})}catch(e){}},P+140);
  setTimeout(function(){st.classList.add('ink')},P+420);
  setTimeout(deliverLetter,P+1300)};
 $('langIntro').onclick=function(){S.lang=S.lang==='ko'?'en':'ko';applyLang()};
