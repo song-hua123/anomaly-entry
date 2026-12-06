@@ -451,6 +451,29 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .gls{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,238,205,.2),transparent 26%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 1.2cqw .4cqw rgba(0,0,0,.85)}
 @media (max-width:600px){.stamp{right:10px}}
 #pMis.on~#hud2 .tx{display:none}
+.pile{background:none}
+.pile .scrap{position:absolute;left:calc(6% + var(--k)*5%);top:calc(8% + var(--k)*12%);width:84%;height:44%;padding:1.1cqw 1cqw .8cqw 2cqw;background:url(assets/paper_note.webp) center/100% 100% no-repeat;font:1.25em/1.1 var(--hand);color:#2a2418;transform:rotate(calc(-6deg + var(--k)*5deg));filter:drop-shadow(0 .4cqw .6cqw rgba(0,0,0,.6));overflow:hidden;text-align:left}
+.pile .scrap{color:transparent;font-size:1.1em}.pile .scrap.top{color:#2a2418;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.pile .scrap.top.mine{color:#7a1f18}
+.pile .pilel{position:absolute;left:4%;right:4%;bottom:2%;background:rgba(10,9,7,.86);color:var(--lamp);border:1px solid rgba(232,194,122,.6);font:500 clamp(10px,.9cqw,13px)/1.35 var(--sans);padding:.4cqw .7cqw;text-align:center;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.pile .pilel b{display:block;color:#f3e6c4;font-weight:700;letter-spacing:.04em}
+.pp.minep h4:after{content:' ✎';color:#a32d2d}
+#popCard.ledger{max-width:640px}
+.lsub{font-size:13px;color:#5d5845}
+.lwrite{display:flex;gap:8px;align-items:center}.lwrite input{flex:1;margin:6px 0}.lwrite .btn{white-space:nowrap}
+.ltabs{display:flex;gap:4px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #8b8571;margin:10px 0 6px}
+.ltab{background:none;border:1px solid transparent;border-bottom:0;padding:6px 10px;font:600 12.5px var(--sans);color:#6d6550;cursor:pointer}
+.ltab.on{background:#efe9d8;border-color:#8b8571;color:#26231b;margin-bottom:-1px}
+.lsort{margin-left:auto;display:flex;gap:2px}.lsort button{background:none;border:0;font:500 12px var(--sans);color:#8b8571;cursor:pointer;padding:4px 6px}.lsort button.on{color:#26231b;text-decoration:underline}
+.llist{max-height:46vh;overflow:auto;padding-right:4px}
+.lrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 2px;border-bottom:1px dashed #b9b19a;font-family:var(--serif);font-size:14.5px}
+.lrow small{display:block;font:12px var(--sans);color:#6d6550;margin-top:2px}
+.lrow em{font-style:normal;font:700 11px var(--sans);color:#a32d2d;letter-spacing:.04em}
+.lrow.mine .lt{color:#7a1f18}
+.lv{flex:0 0 auto;background:#efe9d8;border:1px solid #8b8571;font:600 12px var(--sans);color:#26231b;padding:5px 10px;cursor:pointer;min-width:64px}
+.lv.on{background:#26231b;color:#e8c27a;border-color:#26231b}.lv:disabled{opacity:.5;cursor:default}
+.lempty{color:#6d6550;font-size:13px;padding:12px 0}
+.lnote{font-size:11.5px;color:#8b8571;margin-top:10px}
+
 .d3c{z-index:2}
 .d3c .h3hole{position:absolute;left:16.97%;top:23.17%;width:61.86%;height:41.45%;border-radius:50%;background:radial-gradient(circle,#000 0 45%,#0b0805 70%,#1b140c 100%);box-shadow:inset 0 0 2cqw 1cqw #000}
 .d3c .g3{position:absolute;left:16.97%;top:23.17%;width:61.86%;height:41.45%;border-radius:50%;overflow:hidden;transform-origin:100% 50%;transition:transform .45s cubic-bezier(.5,0,.3,1.2),filter .1s}
@@ -568,11 +591,41 @@ html[lang=en] .hdl:after{content:'▸ Open'}
 
 <script>
 var S={lang:'ko',name:'',done:[0,0,0],erased:0,sound:true,vid:{main:'assets/main.mp4',cctv:'assets/short1.mp4',phone:'assets/short2.mp4'},home:{rules:[
- {ko:'12층에서는 절대 내리지 마십시오.',en:'Never get off at floor 12.',au:['관리인','Manager'],v:482,hot:1},
- {ko:'건조기 소리가 들려도 문을 열지 마십시오.',en:'Do not open the dryer door when you hear it.',au:['익명 #0317','Anon #0317'],v:301},
- {ko:'이름을 불러도 대답하지 마십시오.',en:'Do not answer when your name is called.',au:['4B (지워짐)','4B (erased)'],v:297},
- {ko:'3분 안에 세탁실을 비우십시오.',en:'Leave the laundry room within three minutes.',au:['익명 #1204','Anon #1204'],v:188}]}};
+ {id:'r1',ko:'12층에서는 절대 내리지 마십시오.',en:'Never get off at floor 12.',au:['관리인','Manager'],v:482,hot:1},
+ {id:'r2',ko:'건조기 소리가 들려도 문을 열지 마십시오.',en:'Do not open the dryer door when you hear it.',au:['익명 #0317','Anon #0317'],v:301},
+ {id:'r3',ko:'이름을 불러도 대답하지 마십시오.',en:'Do not answer when your name is called.',au:['4B (지워짐)','4B (erased)'],v:297},
+ {id:'r4',ko:'3분 안에 세탁실을 비우십시오.',en:'Leave the laundry room within three minutes.',au:['익명 #1204','Anon #1204'],v:188},
+ {id:'r5',ko:'새벽 3시 33분에는 복도 불을 켜지 마십시오.',en:'Do not switch on the hallway light at 3:33 a.m.',au:['5A 박서연','5A S. Park'],v:156},
+ {id:'r6',ko:'7B 문 아래로 들어온 종이는 읽지 말고 버리십시오.',en:'If paper slides under 7B, throw it away unread.',au:['익명 #0721','Anon #0721'],v:133},
+ {id:'p1',ko:'엘리베이터 거울에 비친 사람 수를 세지 마십시오.',en:'Do not count the people in the elevator mirror.',au:['3A 김하늘','3A H. Kim'],v:71,ts:16},
+ {id:'p2',ko:'택배가 12층으로 배송됐다는 문자는 무시하십시오.',en:'Ignore texts saying your parcel went to floor 12.',au:['익명 #0910','Anon #0910'],v:58,ts:15},
+ {id:'p3',ko:'세탁실 4번 자리에는 아무것도 올려두지 마십시오.',en:'Leave nothing where dryer 4 used to stand.',au:['1A 김정숙','1A J. Kim'],v:47,ts:14},
+ {id:'p4',ko:'관리실 CCTV 4번 화면은 오래 보지 마십시오.',en:'Do not stare at CAM 4 in the office.',au:['익명 #0003','Anon #0003'],v:39,ts:13},
+ {id:'p5',ko:'인터폰 화면에 얼굴이 없으면 받지 마십시오.',en:'If the intercom screen shows no face, do not answer.',au:['익명 #1130','Anon #1130'],v:33,ts:12},
+ {id:'p6',ko:'계단이 13칸이면 다시 내려가십시오.',en:'If the stairs have 13 steps, go back down.',au:['2B 정우진','2B W. Jung'],v:29,ts:11},
+ {id:'p7',ko:'밤 11시 이후 분리수거장에서 도와준다는 사람은 거절하십시오.',en:'After 11 p.m., refuse anyone offering help at the bins.',au:['익명 #0612','Anon #0612'],v:24,ts:10},
+ {id:'p8',ko:'4B 우편함은 열지 마십시오. 아직 우편이 옵니다.',en:'Do not open the 4B mailbox. Mail still arrives.',au:['관리인 대행','Acting manager'],v:21,ts:9},
+ {id:'p9',ko:'벽에서 노크가 세 번 나면 두 번만 두드리십시오.',en:'If the wall knocks three times, knock back only twice.',au:['익명 #0404','Anon #0404'],v:18,ts:8},
+ {id:'p10',ko:'현관 센서등이 혼자 켜지면 30초 동안 움직이지 마십시오.',en:'If the entrance light turns on by itself, freeze for 30 seconds.',au:['6A 한지민','6A J. Han'],v:15,ts:7},
+ {id:'p11',ko:'7층에서 아이 웃음소리가 들리면 그냥 지나가십시오. 7층에는 아이가 없습니다.',en:'If a child laughs on 7, keep walking. No children live on 7.',au:['익명 #0707','Anon #0707'],v:12,ts:6},
+ {id:'p12',ko:'빨래에 모르는 이름표가 붙어 있으면 태우십시오.',en:'If your laundry has a name tag you do not know, burn it.',au:['익명 #1204','Anon #1204'],v:9,ts:5},
+ {id:'p13',ko:'게시판의 규칙 수를 세지 마십시오. 하나씩 늘어납니다.',en:'Do not count the rules on this board. There is always one more.',au:['(지워짐)','(erased)'],v:7,ts:4},
+ {id:'p14',ko:'관리인이 문을 두드리면 관리실 번호로 먼저 전화하십시오.',en:'If the manager knocks, call the office number first.',au:['4B (지워짐)','4B (erased)'],v:5,ts:3},
+ {id:'p15',ko:'엘리베이터 버튼 중 하나가 따뜻하면 누르지 마십시오.',en:'If one elevator button is warm, do not press it.',au:['익명 #0219','Anon #0219'],v:4,ts:2},
+ {id:'p16',ko:'이 쪽지를 읽었다면 투표하지 마십시오.',en:'If you read this note, do not vote for it.',au:['???','???'],v:2,ts:1}]}};
 function L(ko,en){return S.lang==='ko'?ko:en}
+var BK='ae.board.v1';
+function bLoad(){var d=null;try{d=JSON.parse(localStorage.getItem(BK)||'null')}catch(e){}if(!d||typeof d!=='object')return;
+ (Array.isArray(d.mine)?d.mine:[]).slice(-30).forEach(function(m){if(!m||typeof m.t!=='string'||!m.id)return;var t=cleanRule(m.t);if(!t)return;S.home.rules.push({id:String(m.id).slice(0,24),t:t,au:[String(m.a||'').slice(0,20)||'주민',String(m.a||'').slice(0,20)||'Resident'],v:1,mine:1,ts:+m.ts||Date.now()})});
+ (Array.isArray(d.voted)?d.voted:[]).forEach(function(id){var r=rById(id);if(r&&!r.voted){r.voted=true;if(!r.mine)r.v+=1}})}
+function bSave(){try{localStorage.setItem(BK,JSON.stringify({mine:S.home.rules.filter(function(r){return r.mine}).map(function(r){return {id:r.id,t:r.t,a:r.au[0],ts:r.ts}}),voted:S.home.rules.filter(function(r){return r.voted&&!r.mine}).map(function(r){return r.id})}))}catch(e){}}
+function cleanRule(v){return String(v||'').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g,'').replace(/\s+/g,' ').trim().slice(0,60)}
+function rById(id){for(var i=0;i<S.home.rules.length;i++)if(S.home.rules[i].id===id)return S.home.rules[i];return null}
+function rText(r){return r.t!=null?r.t:L(r.ko,r.en)}
+function rRank(){return S.home.rules.slice().sort(function(a,b){return b.v-a.v||(b.ts||0)-(a.ts||0)})}
+function rOfficial(){return rRank().slice(0,5)}
+function rPending(){var o=rOfficial();return S.home.rules.filter(function(r){return o.indexOf(r)<0})}
+function addRule(t,erased){t=cleanRule(t);if(!t)return null;var nm=erased?S.name+L(' (지워짐)',' (erased)'):S.name;var r={id:'u'+Date.now().toString(36),t:t,au:[nm,nm],v:1,voted:true,mine:1,ts:Date.now()};S.home.rules.push(r);bSave();return r}
 function $(id){return document.getElementById(id)}
 var NS='http://www.w3.org/2000/svg';
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
@@ -755,11 +808,13 @@ var ROOMS={
    h+=HOT([45.5,68,66,77.5],'data-hs="news"',TAG(L('관리일지','Logbook')));
    h+=HOT([67.8,66,72,75.5],'data-hs="coffee"');
    return h}},
- board:{up:'lobby',bg:'room_board',name:function(){return L('101동 · 게시판','Building 101 · Board')},hint:function(){return L('규칙 종이를 누르면 투표(▲)됩니다. 빈 종이에 새 규칙을 쓸 수 있습니다.','Click a rule to vote (▲). Write a new rule on the blank sheet.')},
+ board:{up:'lobby',bg:'room_board',name:function(){return L('101동 · 게시판','Building 101 · Board')},hint:function(){return L('공지를 누르면 투표(▲)됩니다. 투표 대기 쪽지를 누르면 규칙 장부가 열리고, 새 규칙을 쓸 수 있습니다.','Click a notice to vote (▲). Click the pending pile to open the ledger and write a rule.')},
   html:function(){var R=S.home.rules,h='<span class="plate2" style="'+HB([37.6,3,62.7,10.6])+'">'+L('101동 게시판','BUILDING 101')+'</span><div class="cork" style="'+HB([5.4,13.5,94.1,89.5])+'">';
    var pos=[[2,4,-1.5],[19,6,1],[36,3,-1],[2,50,1.5],[19,52,-2],[36,49,1]];
-   R.slice(0,6).forEach(function(r,i){var q=pos[i];h+='<button class="ob paper pp" data-vote="'+i+'" style="'+P(q[0],q[1],15.5,44,q[2])+'"><h4>'+L('규칙 ','Rule ')+(i+1)+'</h4><p'+(r.hot?' class="red"':'')+'>'+esc(L(r.ko,r.en))+'</p><p style="font-size:.85em;color:#5d5845">'+L('작성 ','by ')+esc(L(r.au[0],r.au[1]))+'</p><span class="vote'+(r.voted?' on':'')+'">▲ '+r.v+(r.voted?L(' · 투표함',' · voted'):'')+'</span></button>'});
-   if(R.length<6){var q=pos[R.length];h+='<button class="ob paper pp note" data-hs="write" style="'+P(q[0],q[1]+6,16,30,q[2])+'">'+L('새 규칙 쓰기…','Write a new rule…')+'</button>'}
+   R=rOfficial();
+   R.forEach(function(r,i){var q=pos[i];h+='<button class="ob paper pp'+(r.mine?' minep':'')+'" data-vote="'+r.id+'" style="'+P(q[0],q[1],15.5,44,q[2])+'"><h4>'+L('규칙 ','Rule ')+(i+1)+'</h4><p'+(r.hot?' class="red"':'')+'>'+esc(rText(r))+'</p><p style="font-size:.85em;color:#5d5845">'+L('작성 ','by ')+esc(L(r.au[0],r.au[1]))+'</p><span class="vote'+(r.voted?' on':'')+'">▲ '+r.v+(r.voted?L(' · 투표함',' · voted'):'')+'</span></button>'});
+   var pd=rPending().sort(function(a,b){return (b.mine?1:0)-(a.mine?1:0)||(b.ts||0)-(a.ts||0)}),q5=pos[5];
+   h+='<button class="ob pile" data-hs="ledger" style="'+P(q5[0],q5[1],16,44,q5[2])+'">'+pd.slice(0,3).reverse().map(function(r,k,a){return '<span class="scrap'+(r.mine?' mine':'')+(k===a.length-1?' top':'')+'" style="--k:'+k+'">'+esc(rText(r))+'</span>'}).join('')+'<span class="pilel"><b>'+L('투표 대기 ','Pending ')+pd.length+L('장','')+'</b>'+L('규칙 장부 열기 ▸','Open the rule ledger ▸')+'</span></button>';
    h+='<button class="ob paper pp" data-hs="names" style="'+P(54,3,14,56,2)+'"><h4>'+L('입주민','Residents')+'</h4><p>1A '+L('김정숙','J. Kim')+'</p><p>3A '+L('김하늘','H. Kim')+'</p><p><s>4B '+L('이도윤','D. Lee')+'</s></p><p>5A '+L('박서연','S. Park')+'</p><p>7B —</p><p>'+(S.erased?'<s>11? '+esc(S.name)+'</s>':'11? '+esc(S.name))+'</p></button>';
    h+='<button class="ob paper pp miss" data-hs="missing" style="'+P(71,3,17,54,-1.5)+'"><span class="mt"><b class="red" style="font-family:var(--serif);font-size:1.3em;display:block">'+L('찾습니다','MISSING')+'</b>4B · '+L('이도윤','D. Lee')+'<br><small>'+L('마지막 목격: 엘리베이터','Last seen: elevator')+'</small></span></button>';
    h+='<button class="ob paper pp note" data-hs="note" style="'+P(55,63,20,30,-3)+'">'+L('12층에서 부르면<br>내리지 마. — 4B','If they call on 12,<br>stay in. — 4B')+'</button>';
@@ -829,7 +884,7 @@ function buildLobby(){
  $('bBack').textContent=r.up?L('← ','← ')+ROOMS[r.up].name().split('·').pop().trim():L('← 지도로','← Map');
  $('lobby').querySelectorAll('[data-hs]').forEach(function(b){b.onclick=function(){lobbyGo(b.getAttribute('data-hs'))}});
  $('lobby').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){goRoom(b.getAttribute('data-go'))}});
- $('lobby').querySelectorAll('[data-vote]').forEach(function(b){b.onclick=function(){var x=S.home.rules[+b.getAttribute('data-vote')];x.voted=!x.voted;x.v+=x.voted?1:-1;A.tone(x.voted?520:300,.15,'sine',.12);buildLobby()}});
+ $('lobby').querySelectorAll('[data-vote]').forEach(function(b){b.onclick=function(){var x=rById(b.getAttribute('data-vote'));if(!x)return;if(x.mine){toast(L('내가 쓴 규칙에는 투표할 수 없습니다.','You cannot vote for your own rule.'));return}x.voted=!x.voted;x.v+=x.voted?1:-1;bSave();A.tone(x.voted?520:300,.15,'sine',.12);buildLobby()}});
 }
 function goRoom(id){
  A.init();var lb=$('lobby');lb.classList.add('fade');A.thud();setTimeout(function(){A.tone(90,.25,'sine',.25,50)},180);
@@ -854,10 +909,26 @@ $('roomOk').onclick=function(){
  if(first)setTimeout(function(){caption(L('창이 하나 켜졌다. 안개가 걷힌다.','A window lights up. The fog lifts.'),4200);A.ding(1)},900);
  else toast(L('창이 하나 더 켜졌습니다.','Another window lights up.'));
 };
-function popup(h){$('popCard').innerHTML=h+'<button class="btn" id="popX">'+L('닫기','Close')+'</button>';showP('mPop');$('popX').onclick=function(){hideP('mPop')}}
+function ledger(tab,sort){tab=tab||'pend';sort=sort||'new';var off=rOfficial(),list=tab==='off'?off:tab==='mine'?S.home.rules.filter(function(r){return r.mine}):rPending();
+ if(tab!=='off')list=list.slice().sort(sort==='top'?function(a,b){return b.v-a.v}:function(a,b){return (b.ts||0)-(a.ts||0)});
+ var T=function(id,lb){return '<button class="ltab'+(tab===id?' on':'')+'" data-lt="'+id+'">'+lb+'</button>'};
+ var h='<h2>'+L('101동 규칙 장부','Building 101 · Rule ledger')+'</h2><p class="lsub">'+L('투표 상위 5개만 게시판에 공지로 붙고 효력을 가집니다. 나머지는 투표를 기다립니다.','Only the top five by votes are posted and take effect. The rest wait for votes.')+'</p>';
+ h+='<div class="lwrite"><input id="nr" maxlength="60" placeholder="'+L('다음 주민이 따를 규칙 한 줄','One rule for the next resident')+'"><button class="btn lamp" id="nrOk">'+L('붙이기','Pin it')+'</button></div>';
+ h+='<div class="ltabs">'+T('off',L('공지 ','Posted ')+off.length)+T('pend',L('투표 대기 ','Pending ')+rPending().length)+T('mine',L('내가 쓴 규칙','Mine'))+(tab!=='off'?'<span class="lsort"><button data-ls="new" class="'+(sort==='new'?'on':'')+'">'+L('최신순','Newest')+'</button><button data-ls="top" class="'+(sort==='top'?'on':'')+'">'+L('인기순','Top')+'</button></span>':'')+'</div><div class="llist">';
+ h+=list.length?list.map(function(r){var rank=off.indexOf(r);return '<div class="lrow'+(r.mine?' mine':'')+(rank>=0?' off':'')+'"><span class="lt">'+(rank>=0?'<em>'+L('공지 ','No. ')+(rank+1)+'</em> ':'')+esc(rText(r))+'<small>'+L('작성 ','by ')+esc(L(r.au[0],r.au[1]))+'</small></span><button class="lv'+(r.voted?' on':'')+'" data-lv="'+r.id+'"'+(r.mine?' disabled title="'+L('내 규칙','yours')+'"':'')+'>▲ '+r.v+'</button></div>'}).join(''):'<p class="lempty">'+L('아직 쓴 규칙이 없습니다. 위에 한 줄 적어 붙여 보세요.','You have not written a rule yet. Pin one above.')+'</p>';
+ h+='</div><p class="lnote">'+L('내가 쓴 규칙과 투표는 이 기기에만 남습니다.','Your rules and votes are kept on this device only.')+'</p>';
+ popup(h);
+ $('popCard').classList.add('ledger');
+ $('popCard').querySelectorAll('[data-lt]').forEach(function(b){b.onclick=function(){ledger(b.getAttribute('data-lt'),sort)}});
+ $('popCard').querySelectorAll('[data-ls]').forEach(function(b){b.onclick=function(){ledger(tab,b.getAttribute('data-ls'))}});
+ $('popCard').querySelectorAll('[data-lv]').forEach(function(b){b.onclick=function(){var r=rById(b.getAttribute('data-lv'));if(!r||r.mine)return;var before=rOfficial();r.voted=!r.voted;r.v+=r.voted?1:-1;bSave();A.tone(r.voted?520:300,.15,'sine',.12);if(before.indexOf(r)<0&&rOfficial().indexOf(r)>=0)toast(L('투표로 공지가 되었습니다.','Voted onto the board.'));ledger(tab,sort);if(S.room==='board'&&$('pLob').classList.contains('on'))buildLobby()}});
+ $('nrOk').onclick=function(){var v=$('nr').value;if(!cleanRule(v)){toast(L('규칙을 한 줄 적어 주세요.','Write one line first.'));return}addRule(v);A.scratch();toast(L('투표 대기 쪽지로 붙었습니다.','Pinned to the pending pile.'));ledger('mine');if(S.room==='board'&&$('pLob').classList.contains('on'))buildLobby()};
+ $('nr').addEventListener('keydown',function(e){if(e.key==='Enter')$('nrOk').click()});
+}
+function popup(h){$('popCard').classList.remove('ledger');$('popCard').innerHTML=h+'<button class="btn" id="popX">'+L('닫기','Close')+'</button>';showP('mPop');$('popX').onclick=function(){hideP('mPop')}}
 function rulesHTML(){
  return '<h2>'+L('게시판','Board')+'</h2><p style="font-size:12px;color:#5d5845">'+L('샘플 규칙입니다. 내가 쓴 규칙은 아래에 붙습니다.','Sample rules. Rules you write are pinned below.')+'</p>'+
- home.rules.map(function(r,i){return '<div class="rc'+(r.hot?' hot':'')+(r.mine?' mine':'')+'" style="margin-top:8px"><span>'+(i+1)+'. '+esc(L(r.ko,r.en))+'<small>'+L('작성','by')+' '+esc(L(r.au[0],r.au[1]))+'</small></span><span class="v">▲ '+r.v+'</span></div>'}).join('')}
+ rOfficial().map(function(r,i){return '<div class="rc'+(r.hot?' hot':'')+(r.mine?' mine':'')+'" style="margin-top:8px"><span>'+(i+1)+'. '+esc(rText(r))+'<small>'+L('작성','by')+' '+esc(L(r.au[0],r.au[1]))+'</small></span><span class="v">▲ '+r.v+'</span></div>'}).join('')}
 function startM(i){hideP('mPop');openMission(i)}
 function vidModal(k){
  var V={main:['TAPE 0001',L('101동 · 기록 영상','BUILDING 101 · RECORD'),'w',L('관리실 서랍에서 나온 테이프. 라벨에는 "입주 전에 볼 것"이라고만 적혀 있다.','A tape from the office drawer. The label only says "Watch before moving in."')],
@@ -898,7 +969,8 @@ function lobbyGo(k){
  else if(k==='keys')popup('<h2>'+L('열쇠 보관함','Key box')+'</h2><p>'+L('모든 집 열쇠가 걸려 있다. 7B 자리만 비어 있다. 아래에 연필로 "반납하지 말 것"이라고 쓰여 있다.','Every key hangs here except 7B. Pencilled below: "Do not return it."')+'</p>')
  else if(k==='lost')popup('<h2>'+L('분실물 상자','Lost & found')+'</h2><p>'+L('슬리퍼 한 짝. 안쪽에 "4B"라고 적혀 있다. 나머지 한 짝은 3번 건조기 앞에서 발견되었다고 한다.','One slipper, marked "4B" inside. The other was found in front of dryer 3.')+'</p>')
  else if(k==='d7a'||k==='d7c'){A.knock(2);toast(L('대답이 없다. 안에서 텔레비전 소리만 난다.','No answer. Only a TV playing inside.'))}
- else if(k==='write'){popup('<h2>'+L('새 규칙','New rule')+'</h2><p>'+L('다음 주민이 따를 규칙을 한 줄로 쓰세요. 투표를 받으면 공식 규칙이 됩니다.','Write one rule for the next resident. With votes, it becomes official.')+'</p><input id="nr" maxlength="60"><button class="btn lamp" id="nrOk">'+L('붙이기','Pin it')+'</button>');$('nrOk').onclick=function(){var v=$('nr').value.trim();if(!v){toast(L('규칙을 한 줄 적어 주세요.','Write one line first.'));return}S.home.rules.push({ko:v,en:v,au:[S.name,S.name],v:1,voted:true,mine:1});A.scratch();hideP('mPop');buildLobby()}}
+ else if(k==='ledger'){ledger('pend')}
+  else if(k==='write'){popup('<h2>'+L('새 규칙','New rule')+'</h2><p>'+L('다음 주민이 따를 규칙을 한 줄로 쓰세요. 투표를 받으면 공식 규칙이 됩니다.','Write one rule for the next resident. With votes, it becomes official.')+'</p><input id="nr" maxlength="60"><button class="btn lamp" id="nrOk">'+L('붙이기','Pin it')+'</button>');$('nrOk').onclick=function(){var v=$('nr').value.trim();if(!v){toast(L('규칙을 한 줄 적어 주세요.','Write one line first.'));return}addRule(v);A.scratch();ledger('mine');if(S.room==='board')buildLobby()}}
  else if(k==='elev')startM(0);else if(k==='laun')startM(1);else if(k==='hall')startM(2);
 }
 $('bBack').onclick=function(){var r=ROOMS[S.room||'lobby'];if(r.up)goRoom(r.up);else hideP('pLob')};$('bRoomBack').onclick=function(){hideP('pRoom')};
@@ -972,7 +1044,7 @@ async function violate(line,i){
   var a=$('act');a.innerHTML='<input id="wIn" maxlength="60" style="flex:1;min-width:220px;padding:8px;background:#0f1217;border:1px solid #8b8571;color:#d9d2bf;font:inherit" placeholder="'+L('다음 주민이 따를 규칙 한 줄','One rule for the next resident')+'"><button class="opt" id="wOk">'+L('규칙 올리기','Post')+'</button><button class="opt" id="wRe">'+L('그냥 다시 입주','Just retry')+'</button>';
   function retry(){a.innerHTML='';clr();$('who').textContent=S.name;$('scn').innerHTML=SC[i]+'<div id="dark"></div>';$('scn').onpointermove=$('scn').onpointermove;var mm=++tok;(i===0?m1:i===1?m2:m3)(mm).catch(function(e){if(e!==CAN)console.error(e)})}
   $('wOk').onclick=function(){var v=$('wIn').value.trim();if(!v){toast(L('규칙을 한 줄 적어 주세요.','Write one line first.'));return}
-   home.rules.push({ko:v,en:v,au:[S.name+' (지워짐)',S.name+' (erased)'],v:1,mine:1});A.scratch();a.innerHTML='<button class="opt" id="rr">'+L('다시 입주하기','Move in again')+'</button><button class="opt" id="rb">'+L('건물로','Back')+'</button>';toast(L('게시판에 올라갔습니다. 투표를 기다립니다.','Posted. Waiting for votes.'));$('rr').onclick=retry;$('rb').onclick=closeMission};
+   addRule(v,1);A.scratch();a.innerHTML='<button class="opt" id="rr">'+L('다시 입주하기','Move in again')+'</button><button class="opt" id="rb">'+L('건물로','Back')+'</button>';toast(L('게시판에 올라갔습니다. 투표를 기다립니다.','Posted. Waiting for votes.'));$('rr').onclick=retry;$('rb').onclick=closeMission};
   $('wRe').onclick=retry;
  }catch(e){if(e!==CAN)console.error(e)}
 }
@@ -1224,7 +1296,7 @@ $('bSound').onclick=function(){A.init();A.setOn(!S.sound)};
 $('bLang').onclick=$('gLang').onclick=function(){S.lang=S.lang==='ko'?'en':'ko';A.tone&&A.tone(900,.05,'sine',.05);applyLang()};
 $('bBrand').onclick=function(){popup('<h2>Anomaly Entry</h2><p>'+L('낡은 아파트 한 동에서 시작하는 호러 IP. 텍스트 웹게임으로 입장해 규칙을 읽고, 직접 쓰고, 투표합니다.','A horror IP that begins in one old apartment building. Enter through a text web game: read the rules, write your own, and vote.')+'</p><p>'+L('규칙을 어기면 이름이 지워지고, 지워진 사람은 다음 주민이 따를 규칙을 씁니다. 투표로 올라온 규칙만 이 세계에 들어옵니다.','Break a rule and your name is erased. The erased write the rule the next resident must obey. Only voted rules enter this world.')+'</p><p style="font-family:var(--serif);font-weight:700">Read the rules. Write the next one.</p>')};
 document.addEventListener('visibilitychange',function(){try{if(A.ctx){document.hidden?A.ctx.suspend():A.ctx.resume()}}catch(e){}});
-home=getLot(0,0);home.wx=0;home.wy=0;home.st=2;home.n=101;home.rules=S.home.rules;drawBuilding(home);home.el.setAttribute('opacity',1);setHole(home,300);mkMarker(home);drawGround();
+bLoad();home=getLot(0,0);home.wx=0;home.wy=0;home.st=2;home.n=101;home.rules=S.home.rules;drawBuilding(home);home.el.setAttribute('opacity',1);setHole(home,300);mkMarker(home);drawGround();
 cam={x:0,y:-110,z:.75};paintWins(home);applyCam();applyLang();
 window.__ae={S:S,lots:lots,openMission:openMission};
 </script>
