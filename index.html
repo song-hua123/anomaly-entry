@@ -451,6 +451,29 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .gls{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,238,205,.2),transparent 26%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 1.2cqw .4cqw rgba(0,0,0,.85)}
 @media (max-width:600px){.stamp{right:10px}}
 #pMis.on~#hud2 .tx{display:none}
+.d3c{z-index:2}
+.d3c .h3hole{position:absolute;left:16.97%;top:23.17%;width:61.86%;height:41.45%;border-radius:50%;background:radial-gradient(circle,#000 0 45%,#0b0805 70%,#1b140c 100%);box-shadow:inset 0 0 2cqw 1cqw #000}
+.d3c .g3{position:absolute;left:16.97%;top:23.17%;width:61.86%;height:41.45%;border-radius:50%;overflow:hidden;transform-origin:100% 50%;transition:transform .45s cubic-bezier(.5,0,.3,1.2),filter .1s}
+.d3c .g3 .drm{position:absolute;left:-2%;top:-2%;width:104%;height:104%;transform:rotate(23deg);filter:brightness(.32) sepia(.4)}
+.d3c .g3 .fog{position:absolute;inset:0;background:radial-gradient(circle at 45% 42%,rgba(176,164,140,.42),rgba(130,120,100,.3) 62%,rgba(40,34,26,.4) 100%)}
+.d3c .g3 .prints{position:absolute;inset:0}
+.d3c .g3 .gls{position:absolute;inset:0;border-radius:50%}
+.d3c .g3.hit{filter:brightness(1.35)}
+.d3c .g3.open{transform:perspective(30cqw) rotateY(105deg);filter:brightness(.6)}
+.prt{position:absolute;height:auto;opacity:0;animation:prt 2.2s ease-out forwards;filter:contrast(1.4) brightness(.6)}
+@keyframes prt{0%{opacity:0;transform-origin:50% 50%}5%{opacity:1}100%{opacity:.78}}
+.hdl{position:absolute;left:7%;top:35%;width:13%;height:16%;background:none;border:0;cursor:pointer;z-index:3;border-radius:.4cqw;transition:box-shadow .2s}
+.hdl:hover{box-shadow:0 0 0 .15cqw rgba(232,194,122,.7),0 0 1.4cqw rgba(232,194,122,.45)}
+.hdl:after{content:'▸ 열기';position:absolute;right:100%;top:50%;margin-right:.6cqw;transform:translateY(-50%);background:rgba(10,9,7,.88);color:var(--lamp);border:1px solid rgba(232,194,122,.6);font:500 clamp(10px,.95cqw,13px) var(--sans);padding:.25cqw .7cqw;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+html[lang=en] .hdl:after{content:'▸ Open'}
+.hdl:hover:after{opacity:1}
+.hdl.rat{animation:rat .2s linear 2}
+@keyframes rat{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.handi{left:62.6%;top:52%;height:70%;opacity:0;transform:translate(-50%,-50%) scale(.1);transform-origin:50% 50%;filter:brightness(.08) blur(2px) drop-shadow(0 1cqw 2cqw #000);-webkit-mask-image:linear-gradient(transparent 0,transparent 40%,#000 56%);mask-image:linear-gradient(transparent 0,transparent 40%,#000 56%);z-index:4;transition:none}
+.handi.reach{opacity:1;transform:translate(-50%,-50%) scale(1.75);filter:brightness(.8) blur(0) drop-shadow(0 1cqw 2cqw #000);transition:transform .85s cubic-bezier(.75,0,.95,.55),filter .85s ease-in,opacity .15s}
+.sc2.dim3:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 62.6% 52%,transparent 8%,rgba(0,0,0,.75) 40%);animation:dimin .5s ease-out forwards}
+@keyframes dimin{from{opacity:0}to{opacity:1}}
+
 .d7in{position:absolute;left:45.4%;top:36.9%;width:9.4%;height:35%;background:radial-gradient(ellipse 80% 60% at 50% 88%,rgba(232,194,122,.6),rgba(70,45,20,.6) 45%,#050403 92%);opacity:0;transition:opacity 1.6s 0.4s}
 .d7wrap{position:absolute;left:45.4%;top:36.9%;width:9.4%;height:35%;perspective:40cqw}
 .d7{position:absolute;inset:0;background:url(assets/room_hall7.jpg) 50.11% 56.77%/1063.8% 285.7% no-repeat;transform-origin:0 50%;transition:transform 3s cubic-bezier(.45,0,.2,1),filter 3s}
@@ -890,7 +913,7 @@ var FIG='<g transform="rotate(6)"><ellipse cx="0" cy="-262" rx="19" ry="26" fill
 var ZONE='<defs><radialGradient id="cl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8c27a" stop-opacity=".5"/><stop offset="1" stop-color="#e8c27a" stop-opacity="0"/></radialGradient></defs>';
 var SC={
  0:'<div class="sc2" style="background-image:url(assets/room_elevator.jpg)"><img id="fig" class="figi" data-base="50" data-k="45" src="assets/fig_stand.webp" alt=""><span class="eclip"><span id="dl" class="edoor" style="left:0;background-image:url(assets/edoor_l.webp)"></span><span id="dr" class="edoor" style="left:50%;background-image:url(assets/edoor_r.webp)"></span></span><span id="ind" class="edisp">11</span></div>',
- 1:'<div class="sc2" style="background-image:url(assets/room_laundry.jpg)"><span id="d3" class="d3c"></span><img id="hand" class="handi" src="assets/hand.webp" alt=""></div>',
+ 1:'<div class="sc2" style="background-image:url(assets/room_laundry.jpg)"><span id="d3" class="d3c"><span class="h3hole"></span><span class="g3" id="g3"><img class="drm" src="assets/drum.webp" alt=""><span class="fog"></span><span class="prints" id="prints"></span><span class="gls"></span></span><button class="hdl" id="hdl" aria-label="open"></button></span><img id="hand" class="handi" src="assets/hand.webp" alt=""></div>',
  2:'<div class="sc2" style="background-image:url(assets/room_hall7.jpg)"><span class="d7in"></span><span class="d7wrap"><span class="d7"></span></span><span id="dl2" class="slitg"></span><img id="fig" class="figi" data-base="68" data-k="30" src="assets/fig_stand.webp" alt=""></div>'
 };
 function setRuleF(f){S.ruleFn=f;setRule(f())}
@@ -932,7 +955,7 @@ async function violate(line,i){
  try{
   A.heart(0);
   await say(m,line,'red');
-  await jumpScare(m);
+  if(S.skipJS&&i===1&&$('hand')&&$('hand').classList.contains('reach')){S.skipJS=0}else{S.skipJS=0;await jumpScare(m)}
   var nm=S.name.split('').map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
   fx.innerHTML='<div class="nm" id="nmx">'+nm+'</div><div id="nmn" style="font-family:var(--serif);color:var(--warn);opacity:0;transition:opacity 1.4s">'+L('이름이 지워졌다.','Your name is erased.')+'</div>';
   A.whisper(S.name);document.title=S.name+L(' — 지워짐',' — erased');
@@ -1038,19 +1061,33 @@ async function m2(m){
  var hum=setInterval(function(){if(m!==tok){clearInterval(hum);return}A.nz(1.2,.05,140)},1000);iv.push(hum);
  await say(m,L('세탁실. 건조기 세 대가 웅웅거리며 돌아간다. 3번 건조기만 조용하다.','The laundry room. Three dryers hum and tumble. Only dryer 3 is silent.'));
  await say(m,L('바닥에 흩어진 빨래를 챙겨서 나가야 한다.','You need to gather the laundry on the floor and leave.'),'dim');
- mg('<div class="mg-hint">'+L('빨래를 끌어서 바구니에 담으세요 · 20초','Drag the laundry into the basket · 20s')+'</div>'+meter(L('남은 시간','TIME'),1)+'<div class="basket" id="bk"><span>'+L('바구니 0/3','BASKET 0/3')+'</span></div><div class="lure" id="lure"></div>'+
+ mg('<div class="mg-hint">'+L('빨래를 끌어서 바구니에 담으세요 · 20초','Drag the laundry into the basket · 20s')+'</div>'+meter(L('남은 시간','TIME'),1)+'<div class="basket" id="bk"><span>'+L('바구니 0/3','BASKET 0/3')+'</span></div>'+
   '<img class="cloth" data-c="0" src="assets/cloth0.webp" style="left:6%;top:80%;width:11%" alt=""><img class="cloth" data-c="1" src="assets/cloth1.webp" style="left:61%;top:84%;width:9%" alt=""><img class="cloth" data-c="2" src="assets/cloth2.webp" style="left:74%;top:76%;width:22%" alt="">');
  var n=0,left=20,over=false,knocks=0;
  return new Promise(function(res){
-  function end(ok,line){if(over)return;over=true;clearInterval(T);clearInterval(K);sc.querySelectorAll('.cloth,.basket,.lure,.mg-hint').forEach(function(x){x.remove()});stopD();if(ok)success(1,line);else violate(line,1);res()}
+  function end(ok,line,delay){if(over)return;over=true;var hb=$('hdl');if(hb)hb.remove();clearInterval(T);clearInterval(K);sc.querySelectorAll('.cloth,.basket,.mg-hint').forEach(function(x){x.remove()});stopD();if(ok)success(1,line);else setTimeout(function(){violate(line,1)},delay||0);res()}
   $('mgm').style.width='100%';
   var T=setInterval(function(){if(m!==tok){clearInterval(T);return}left-=.1;$('mgm').style.width=Math.max(0,left/20*100)+'%';if(Math.abs(left-8)<.05){A.heart(1);sayq(m,L('형광등이 깜빡인다. 시간이 얼마 없다.','The lights flicker. Not much time.'),'dim')}if(left<=0)end(false,L('시간이 지났다. 천장 불이 한꺼번에 꺼진다. 2번 규칙을 어겼다.','Time is up. The ceiling lights die at once. Rule 2 is broken.'))},100);iv.push(T);
-  var K=setInterval(function(){if(m!==tok||over)return;knocks++;A.knock(2+Math.floor(Math.random()*2));var d=$('d3');d.style.animation='none';void d.offsetWidth;d.style.animation='sk .35s linear 3';var lu=$('lure');lu&&lu.classList.add('on');setTimeout(function(){var l2=$('lure');l2&&l2.classList.remove('on')},1300);
+  function bang(n,gap){var pr=$('prints'),g=$('g3'),d=$('d3'),hd=$('hdl');for(var i=0;i<n;i++)(function(k){setTimeout(function(){if(over||m!==tok||!pr)return;
+    A.tone(85,.2,'sine',.55,38);A.nz(.12,.3,320);
+    var im=document.createElement('img');im.src='assets/print.webp';im.alt='';im.className='prt';var w=40+Math.random()*18,flip=Math.random()<.45?-1:1;
+    im.style.cssText='left:'+(26+Math.random()*48)+'%;top:'+(26+Math.random()*46)+'%;width:'+w+'%;transform:translate(-50%,-50%) rotate('+(Math.random()*56-28).toFixed(1)+'deg) scaleX('+flip+')';
+    pr.appendChild(im);var all=pr.querySelectorAll('.prt');if(all.length>18)all[0].remove();
+    g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit');
+    d.style.animation='none';void d.offsetWidth;d.style.animation='sk .22s linear 1';
+    if(hd){hd.classList.remove('rat');void hd.offsetWidth;hd.classList.add('rat')}
+   },k*gap)})(i)}
+  function openD3(){var g=$('g3'),hd=$('hand'),d=$('d3');A.creak();A.tone(140,.3,'square',.06,90);
+   if(g)g.classList.add('open');sc.classList.add('dim3');
+   setTimeout(function(){if(!hd)return;A.nz(1.1,.4,700);A.tone(55,1.2,'sawtooth',.18,30);hd.classList.add('reach')},420);
+   setTimeout(function(){A.scream&&A.scream();var f=$('dark');if(f){f.style.transition='opacity .25s';f.style.opacity=.85}},1300)}
+  S.skipJS=1;
+  var K=setInterval(function(){if(m!==tok||over)return;knocks++;var nk=knocks===1?2:knocks===2?3:knocks===3?7:4+Math.floor(Math.random()*3);bang(nk,knocks>=3?120:240);
    if(knocks===1)sayq(m,L('3번 건조기 안에서 덜컹, 소리가 난다.','Something knocks inside dryer 3.'),'red');
    if(knocks===2)sayq(m,L('유리에 손자국이 번져 있다. 안쪽에서 찍은 자국이다.','Handprints smear the glass. They were made from the inside.'));
    if(knocks===3)sayq(m,L('문에 붙은 쪽지. "열어줘. 4B"','A note on the door: "Open it. 4B"'),'hand');
   },3600);iv.push(K);
-  $('lure').onclick=function(){var hd=$('hand');if(hd)hd.style.opacity=1;end(false,L('손잡이를 당겼다. 흰 손이 당신의 손목을 잡는다. 3번 규칙을 어겼다.','You pulled the handle. A white hand grips your wrist. Rule 3 is broken.'))};
+  $('hdl').onclick=function(){if(over)return;openD3();end(false,L('손잡이를 당겼다. 흰 손이 당신의 손목을 잡는다. 3번 규칙을 어겼다.','You pulled the handle. A white hand grips your wrist. Rule 3 is broken.'),1900)};
   sc.querySelectorAll('.cloth').forEach(function(c){
    c.onpointerdown=function(e){if(over)return;e.preventDefault();c.setPointerCapture(e.pointerId);c.classList.add('drag');var r=sc.getBoundingClientRect(),bx=c.getBoundingClientRect(),ox=e.clientX-bx.left,oy=e.clientY-bx.top;A.tone(260,.08,'triangle',.08);
     c.onpointermove=function(ev){c.style.left=((ev.clientX-ox-r.left)/r.width*100)+'%';c.style.top=((ev.clientY-oy-r.top)/r.height*100)+'%';var b=$('bk').getBoundingClientRect(),cx=ev.clientX,cy=ev.clientY;$('bk').classList.toggle('hot',cx>b.left&&cx<b.right&&cy>b.top-30&&cy<b.bottom)};
