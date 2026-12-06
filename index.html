@@ -451,6 +451,13 @@ body.js-shake #fx{animation:jsh .09s linear infinite}
 .gls{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 33% 27%,rgba(255,238,205,.2),transparent 26%),radial-gradient(circle at 50% 50%,transparent 50%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 1.2cqw .4cqw rgba(0,0,0,.85)}
 @media (max-width:600px){.stamp{right:10px}}
 #pMis.on~#hud2 .tx{display:none}
+.d7in{position:absolute;left:45.4%;top:36.9%;width:9.4%;height:35%;background:radial-gradient(ellipse 80% 60% at 50% 88%,rgba(232,194,122,.6),rgba(70,45,20,.6) 45%,#050403 92%);opacity:0;transition:opacity 1.6s 0.4s}
+.d7wrap{position:absolute;left:45.4%;top:36.9%;width:9.4%;height:35%;perspective:40cqw}
+.d7{position:absolute;inset:0;background:url(assets/room_hall7.jpg) 50.11% 56.77%/1063.8% 285.7% no-repeat;transform-origin:0 50%;transition:transform 3s cubic-bezier(.45,0,.2,1),filter 3s}
+.open .d7{transform:rotateY(74deg);filter:brightness(.45)}
+.open .d7in{opacity:1}
+.open .slitg{opacity:.95;transition:opacity 2s}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -787,9 +794,12 @@ function flickOnce(){
  });
 }
 setInterval(function(){var n=Date.now();if(!LT.next)LT.next=n+6000;if(n>=LT.next){LT.next=n+6000+Math.random()*9000;flickOnce()}},500);
+function repaintText(){var r=document.querySelectorAll('.lobby .ob,.lobby .paper');r.forEach(function(e){e.style.filter='none'});requestAnimationFrame(function(){requestAnimationFrame(function(){r.forEach(function(e){e.style.filter=''})})})}
+function warmFonts(t){if(!document.fonts||!document.fonts.load)return;['500 16px "Noto Serif KR"','700 16px "Noto Serif KR"','400 16px "Noto Sans KR"','500 16px "Noto Sans KR"','16px "Nanum Pen Script"'].forEach(function(f){document.fonts.load(f,t).then(repaintText,function(){})})}
+if(document.fonts){try{document.fonts.addEventListener('loadingdone',repaintText);document.fonts.ready.then(repaintText)}catch(e){}}
 function buildLobby(){
  var r=ROOMS[S.room||'lobby'];
- $('lobby').innerHTML=r.html()+lightExtras(S.room||'lobby');lightsOn($('lobby'),$('lov'));LT.next=Date.now()+7000+Math.random()*6000;$('lobby').style.backgroundImage='url(assets/'+r.bg+'.jpg)';$('rloc').textContent=r.name();$('rhint').textContent=r.hint();
+ $('lobby').innerHTML=r.html()+lightExtras(S.room||'lobby');warmFonts($('lobby').innerText.slice(0,4000));setTimeout(repaintText,900);setTimeout(repaintText,2600);lightsOn($('lobby'),$('lov'));LT.next=Date.now()+7000+Math.random()*6000;$('lobby').style.backgroundImage='url(assets/'+r.bg+'.jpg)';$('rloc').textContent=r.name();$('rhint').textContent=r.hint();
  $('bBack').textContent=r.up?L('← ','← ')+ROOMS[r.up].name().split('·').pop().trim():L('← 지도로','← Map');
  $('lobby').querySelectorAll('[data-hs]').forEach(function(b){b.onclick=function(){lobbyGo(b.getAttribute('data-hs'))}});
  $('lobby').querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){goRoom(b.getAttribute('data-go'))}});
@@ -881,7 +891,7 @@ var ZONE='<defs><radialGradient id="cl" cx=".5" cy=".5" r=".5"><stop offset="0" 
 var SC={
  0:'<div class="sc2" style="background-image:url(assets/room_elevator.jpg)"><img id="fig" class="figi" data-base="50" data-k="45" src="assets/fig_stand.webp" alt=""><span class="eclip"><span id="dl" class="edoor" style="left:0;background-image:url(assets/edoor_l.webp)"></span><span id="dr" class="edoor" style="left:50%;background-image:url(assets/edoor_r.webp)"></span></span><span id="ind" class="edisp">11</span></div>',
  1:'<div class="sc2" style="background-image:url(assets/room_laundry.jpg)"><span id="d3" class="d3c"></span><img id="hand" class="handi" src="assets/hand.webp" alt=""></div>',
- 2:'<div class="sc2" style="background-image:url(assets/room_hall7.jpg)"><span id="dl2" class="slitg"></span><img id="fig" class="figi" data-base="68" data-k="30" src="assets/fig_stand.webp" alt=""></div>'
+ 2:'<div class="sc2" style="background-image:url(assets/room_hall7.jpg)"><span class="d7in"></span><span class="d7wrap"><span class="d7"></span></span><span id="dl2" class="slitg"></span><img id="fig" class="figi" data-base="68" data-k="30" src="assets/fig_stand.webp" alt=""></div>'
 };
 function setRuleF(f){S.ruleFn=f;setRule(f())}
 function setRule(lines){$('rule').innerHTML=lines.map(function(l,i){return '<div class="rule"><span class="rl">'+L('이번 미션의 룰','Rule for this mission')+(lines.length>1?' '+(i+1):'')+'</span>'+l+'</div>'}).join('')}
@@ -1054,10 +1064,14 @@ async function m3(m){
  setRuleF(function(){return [L('7. 이름을 불러도 대답하지 마십시오. <em>(말도, 움직임도)</em>','7. Do not answer when your name is called. <em>(not a word, not a move)</em>')]});A.tense(.4);
  await say(m,L('7층 복도 끝, 7B 앞이다. 형광등이 한 번 깜빡인다.','The end of the 7F hallway, before 7B. The tube light flickers once.'));
  await say(m,L('그것은 대답만이 아니라 작은 움직임도 대답으로 듣는다.','It hears even the smallest movement as an answer.'),'dim');
+ var sc0=document.querySelector('#scn .sc2');await wait(m,600);A.creak();A.nz(2.2,.06,400);sc0.classList.add('open');
+ await wait(m,900);await say(m,L('7B 문이 저절로, 아주 천천히 열린다. 안에서 불빛이 새어 나온다.','The door of 7B swings open by itself, very slowly. Light spills out.'),'red');
+ await wait(m,700);A.thud();setFig(450,250,.16,1);A.heart(1);
+ await say(m,L('문틈 안쪽에 누가 서 있다.','Someone is standing just inside the doorway.'),'dim');
  var sc=mg('<div class="mg-hint">'+L('부르는 동안엔 아무것도 하지 마세요 · 마우스도, 키보드도','While it calls, do nothing · no mouse, no keys')+'</div><div class="callsub" id="cs"></div><div class="mg-sub" id="ans"></div><div class="warn-edge" id="we"></div>');
  var calling=false,over=false,mv=0,lx=null,ly=null;
- var calls=[L('"…'+S.name+'?"','"…'+S.name+'?"'),L('"…'+S.name+'. 거기 있는 거 알아."','"…'+S.name+'. I know you are there."'),L('"대답해. 한 번만."','"Answer me. Just once."'),L('"…나야. 문 좀 열어 줘."','"…It\'s me. Open the door."')];
- var bait=[[L('네?','Yes?'),L('누구세요?','Who is it?')],[L('…','…'),L('저 여기 있어요','I\'m here')],[L('네','Yes')],[L('엄마?','Mom?'),L('지금 열게요','Opening now')]];
+ var calls=[L('"…'+S.name+'?"','"…'+S.name+'?"'),L('"…'+S.name+'. 거기 있는 거 알아."','"…'+S.name+'. I know you are there."'),L('"대답해. 한 번만."','"Answer me. Just once."'),L('"…나야. 이리 와."','"…It\'s me. Come here."')];
+ var bait=[[L('네?','Yes?'),L('누구세요?','Who is it?')],[L('…','…'),L('저 여기 있어요','I\'m here')],[L('네','Yes')],[L('엄마?','Mom?'),L('지금 갈게요','Coming')]];
  var FT=[[250,.16],[290,.3],[330,.46],[380,.7]];
  return new Promise(function(res){
   function lose(line){if(over)return;over=true;fin();setFig(450,420,1.2,1);violate(line,2);res()}
